@@ -21,7 +21,7 @@ body.pilot-commercial {
 
 body.pilot-commercial header {
   min-height: 96px;
-  grid-template-columns: minmax(250px, 0.9fr) minmax(320px, 1.2fr) minmax(250px, 0.9fr);
+  grid-template-columns: minmax(360px, 0.85fr) minmax(480px, 1.25fr) minmax(280px, 0.75fr);
   padding: 16px 40px;
   background:
     linear-gradient(90deg, rgba(12, 30, 54, 0.96), rgba(18, 56, 89, 0.92) 48%, rgba(8, 21, 38, 0.96)),
@@ -36,6 +36,11 @@ body.pilot-commercial header::after {
 }
 
 body.pilot-commercial h1 {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  font-size: 46px;
+  line-height: 0.9;
   letter-spacing: 0;
   text-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
 }
@@ -47,6 +52,9 @@ body.pilot-commercial #class-badge {
 
 body.pilot-commercial .brand-kicker {
   color: rgba(255, 255, 255, 0.64);
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0;
 }
 
 body.pilot-commercial .head-label {
@@ -69,6 +77,24 @@ body.pilot-commercial .head-val {
   font-size: clamp(28px, 2.45vw, 38px);
   font-weight: 950;
   box-shadow: 0 14px 30px rgba(4, 14, 28, 0.2);
+}
+
+body.pilot-commercial .date-display {
+  gap: 12px;
+}
+
+body.pilot-commercial #dDisp {
+  font-size: 34px;
+}
+
+body.pilot-commercial .date-day {
+  padding-left: 12px;
+  border-left: 1px solid rgba(7, 17, 31, 0.16);
+  color: var(--pilot-blue);
+  font-size: 34px;
+  font-weight: 950;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 body.pilot-commercial #class-badge {
@@ -95,20 +121,20 @@ body.pilot-commercial .mini-schedule-label {
   min-width: 0;
   flex-direction: column;
   justify-content: center;
-  padding: 12px 14px;
+  padding: 10px 12px;
   border-radius: 10px;
   color: #586477;
   background: rgba(255, 255, 255, 0.72);
   border: 1px solid rgba(7, 17, 31, 0.08);
-  font-size: 18px;
-  letter-spacing: 1.3px;
+  font-size: 12px;
+  letter-spacing: 1px;
   line-height: 1.05;
 }
 
 body.pilot-commercial .mini-schedule-day {
-  margin-top: 9px;
+  margin-top: 6px;
   color: #07111f;
-  font-size: clamp(25px, 2.15vw, 34px);
+  font-size: 20px;
   font-weight: 950;
   line-height: 1;
 }
@@ -124,26 +150,40 @@ body.pilot-commercial .mini-schedule-track {
 body.pilot-commercial .mini-schedule-event {
   top: 10px;
   bottom: 10px;
-  padding: 10px 8px;
+  padding: 6px 7px 13px;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
 }
 
 body.pilot-commercial .mini-event-class {
-  font-size: 13px;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  white-space: normal;
+  font-size: 24px;
+  line-height: 0.92;
 }
 
 body.pilot-commercial .mini-event-time {
-  margin-top: 8px;
-  font-size: 10px;
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 8px;
+  line-height: 1;
 }
 
 body.pilot-commercial .mini-schedule-event.duty-period {
-  top: 63px;
-  bottom: 8px;
-  padding: 2px 6px;
-}
-
-body.pilot-commercial .mini-schedule-event.duty-period .mini-event-class {
-  font-size: 9px;
+  top: 42px;
+  bottom: 6px;
+  padding: 2px 5px;
 }
 
 body.pilot-commercial #mini-now-time {
@@ -155,81 +195,6 @@ body.pilot-commercial #mini-now-time {
 
 body.pilot-commercial #mini-now-line::before {
   top: 8px;
-}
-
-#pilot-command-ribbon {
-  flex: 0 0 auto;
-  display: grid;
-  grid-template-columns: minmax(220px, 1.3fr) repeat(3, minmax(160px, 1fr));
-  gap: 10px;
-  padding: 10px 34px;
-  background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.86), rgba(244, 247, 251, 0.86)),
-    #fff;
-  border-bottom: 1px solid var(--pilot-line);
-  box-shadow: 0 12px 34px rgba(7, 17, 31, 0.06);
-  z-index: 34;
-}
-
-.pilot-metric {
-  min-width: 0;
-  height: 58px;
-  display: grid;
-  align-content: center;
-  gap: 4px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: var(--pilot-panel-strong);
-  border: 1px solid rgba(7, 17, 31, 0.08);
-  box-shadow: 0 8px 22px rgba(7, 17, 31, 0.045);
-  overflow: hidden;
-}
-
-.pilot-metric.security {
-  background:
-    linear-gradient(135deg, rgba(31, 191, 117, 0.13), rgba(0, 163, 255, 0.1)),
-    var(--pilot-panel-strong);
-}
-
-.pilot-metric .k {
-  color: #5b6472;
-  font-size: 10px;
-  font-weight: 950;
-  letter-spacing: 1.1px;
-  line-height: 1;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.pilot-metric .v {
-  min-width: 0;
-  color: var(--pilot-ink);
-  font-size: clamp(15px, 1.1vw, 19px);
-  font-weight: 950;
-  line-height: 1.05;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pilot-metric .s {
-  color: #6e7786;
-  font-size: 10px;
-  font-weight: 800;
-  line-height: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pilot-live-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 7px;
-  border-radius: 50%;
-  background: var(--pilot-green);
-  box-shadow: 0 0 0 5px rgba(31, 191, 117, 0.12);
 }
 
 #pilot-shield-panel {
@@ -310,27 +275,6 @@ body.pilot-commercial #mini-now-line::before {
   line-height: 1.2;
 }
 
-.pilot-command-button {
-  border: none;
-  border-radius: 10px;
-  min-height: 34px;
-  padding: 7px 11px;
-  background: rgba(255, 255, 255, 0.84);
-  color: var(--pilot-ink);
-  font-size: 11px;
-  font-weight: 950;
-  letter-spacing: 0.4px;
-  cursor: pointer;
-  box-shadow: 0 2px 7px rgba(20, 25, 38, 0.06);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
-}
-
-.pilot-command-button:hover {
-  color: var(--pilot-blue);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(11, 95, 255, 0.13);
-}
-
 body.pilot-commercial .card {
   border-radius: 12px;
   background:
@@ -358,7 +302,7 @@ body.pilot-commercial :focus-visible {
 body.pilot-commercial footer {
   min-height: 86px;
   display: grid;
-  grid-template-columns: minmax(420px, 1fr) auto minmax(240px, 0.45fr);
+  grid-template-columns: minmax(240px, 0.55fr) minmax(0, 1fr) auto;
   gap: 14px;
   align-items: center;
   padding: 14px 34px;
@@ -369,7 +313,6 @@ body.pilot-commercial footer {
 
 body.pilot-commercial .mode-switch {
   position: static;
-  justify-self: start;
   width: 100%;
   max-width: 680px;
   padding: 7px;
@@ -380,41 +323,90 @@ body.pilot-commercial .mode-switch {
   flex-wrap: wrap;
 }
 
-body.pilot-commercial .sw-btn,
-body.pilot-commercial .pilot-command-button {
+body.pilot-commercial .sw-btn {
   min-height: 38px;
   border-radius: 9px;
   font-size: 12px;
+}
+
+body.pilot-commercial .status-panel {
+  justify-self: start;
+  display: flex;
+  min-width: 0;
 }
 
 body.pilot-commercial .mode-tools {
   justify-self: center;
 }
 
-body.pilot-commercial footer > div:last-child {
+body.pilot-commercial .footer-actions {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+}
+
+body.pilot-commercial .bell-bubble {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.98), rgba(232, 244, 255, 0.92)),
+    #fff;
+  color: #07111f;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 14px 34px rgba(7, 17, 31, 0.16), 0 0 0 1px rgba(7, 17, 31, 0.08);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+body.pilot-commercial .bell-bubble:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 18px 42px rgba(11, 95, 255, 0.2), 0 0 0 1px rgba(11, 95, 255, 0.18);
 }
 
 @media (max-width: 1120px) {
   body.pilot-commercial header {
-    grid-template-columns: minmax(200px, 1fr) minmax(280px, 1.2fr) minmax(200px, 1fr);
+    grid-template-columns: minmax(270px, 0.9fr) minmax(360px, 1.2fr) minmax(220px, 0.8fr);
     padding-inline: 24px;
   }
 
-  #pilot-command-ribbon {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding-inline: 18px;
+  body.pilot-commercial h1 {
+    font-size: 38px;
+  }
+
+  body.pilot-commercial .brand-kicker {
+    font-size: 13px;
+  }
+
+  body.pilot-commercial #dDisp {
+    font-size: 28px;
+  }
+
+  body.pilot-commercial .date-day {
+    font-size: 28px;
   }
 
   body.pilot-commercial footer {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(210px, auto) minmax(0, 1fr);
   }
 
-  body.pilot-commercial footer > div:last-child {
+  body.pilot-commercial .mode-tools {
     grid-column: 1 / -1;
     justify-self: stretch;
     display: flex;
     justify-content: center;
+  }
+
+  body.pilot-commercial .footer-actions {
+    grid-column: 2;
+    grid-row: 1;
   }
 }
 
@@ -454,7 +446,28 @@ body.pilot-commercial footer > div:last-child {
     width: 100%;
     justify-content: center;
     padding: 8px 10px;
-    font-size: clamp(18px, 5.4vw, 23px);
+    font-size: 22px;
+  }
+
+  body.pilot-commercial h1 {
+    font-size: 32px;
+  }
+
+  body.pilot-commercial .brand-kicker {
+    font-size: 12px;
+  }
+
+  body.pilot-commercial #dDisp {
+    font-size: 22px;
+  }
+
+  body.pilot-commercial .date-display {
+    gap: 8px;
+  }
+
+  body.pilot-commercial .date-day {
+    padding-left: 8px;
+    font-size: 22px;
   }
 
   body.pilot-commercial #mini-schedule {
@@ -467,13 +480,13 @@ body.pilot-commercial footer > div:last-child {
   body.pilot-commercial .mini-schedule-label {
     min-height: 46px;
     padding: 7px 10px;
-    font-size: 12px;
+    font-size: 11px;
     text-align: center;
   }
 
   body.pilot-commercial .mini-schedule-day {
     margin-top: 4px;
-    font-size: 22px;
+    font-size: 17px;
   }
 
   body.pilot-commercial .mini-schedule-track {
@@ -500,16 +513,6 @@ body.pilot-commercial footer > div:last-child {
     font-size: 8px;
   }
 
-  #pilot-command-ribbon {
-    grid-template-columns: 1fr;
-    gap: 7px;
-    padding: 8px 12px;
-  }
-
-  .pilot-metric {
-    height: 50px;
-  }
-
   #pilot-shield-panel {
     right: 12px;
     bottom: 74px;
@@ -522,16 +525,27 @@ body.pilot-commercial footer > div:last-child {
     padding: 10px 12px;
   }
 
-  body.pilot-commercial .mode-switch,
-  body.pilot-commercial footer > div:last-child {
+  body.pilot-commercial .mode-tools {
+    grid-column: 1 / -1;
+    grid-row: 2;
     justify-self: stretch;
     width: 100%;
     max-width: none;
   }
 
+  body.pilot-commercial .footer-actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: stretch;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+  }
+
   body.pilot-commercial .mode-switch {
+    width: auto;
     flex-wrap: nowrap;
-    justify-content: flex-start;
+    justify-content: flex-end;
     overflow-x: auto;
     scrollbar-width: thin;
   }
@@ -542,13 +556,497 @@ body.pilot-commercial footer > div:last-child {
 
   body.pilot-commercial .mode-tools {
     justify-self: start;
-    min-width: 122px;
   }
 
-  body.pilot-commercial footer > div:last-child {
-    grid-column: 2;
-    width: auto;
-    display: flex;
-    justify-content: flex-end;
+  body.pilot-commercial .bell-bubble {
+    width: 44px;
+    height: 44px;
+    font-size: 21px;
   }
 }
+
+/* Glass dashboard and independently fitted timeline, September 2026. */
+body.pilot-commercial {
+  background:
+    radial-gradient(ellipse at 8% 22%, #bfdcff 0, transparent 48%),
+    radial-gradient(ellipse at 88% 72%, #c7eee5 0, transparent 45%),
+    radial-gradient(ellipse at 58% 12%, #e3d9fc 0, transparent 45%), #edf3fc;
+}
+body.pilot-commercial header {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 24px; padding: 18px 32px;
+  background: linear-gradient(120deg, #0d203ae6, #1b4362c7, #141e38e6);
+  backdrop-filter: blur(28px) saturate(145%);
+  box-shadow: 0 12px 36px #142c5320, inset 0 1px 0 #ffffff40;
+}
+body.pilot-commercial h1 { font-size: clamp(24px, 3vw, 46px); line-height: 1.08; }
+body.pilot-commercial .brand-kicker { font-size: clamp(9px, 1vw, 14px); letter-spacing: 1.3px; }
+body.pilot-commercial .head-label { display: flex; align-items: center; gap: 8px; letter-spacing: 2px; }
+body.pilot-commercial header > div:last-child .head-label { justify-content: flex-end; }
+body.pilot-commercial .head-icon { width: 23px; height: 23px; color: #b9e4ff; flex: 0 0 auto; }
+body.pilot-commercial .head-val {
+  background: linear-gradient(135deg, #ffffffed, #e7f3ffd4);
+  border: 1px solid #ffffffb3; border-radius: 18px;
+  box-shadow: inset 0 1px 0 #fff, 0 8px 24px #00000018;
+}
+body.pilot-commercial #dDisp,
+body.pilot-commercial .date-day { font-size: clamp(22px, 2.1vw, 34px); }
+body.pilot-commercial #flight-deck { display: none; }
+body.pilot-commercial #mini-schedule {
+  height: 164px; flex-basis: 164px;
+  grid-template-columns: 156px minmax(0, 1fr);
+  padding: 42px 32px 18px; gap: 20px;
+  background: linear-gradient(115deg, #ffffffa6, #edf5ff70);
+  border-bottom: 1px solid #ffffffb3;
+  box-shadow: inset 0 1px 0 #ffffffb3, 0 10px 28px #27466b0d;
+  backdrop-filter: blur(24px) saturate(140%);
+}
+body.pilot-commercial .mini-schedule-label {
+  border-radius: 18px; background: #ffffff70; border: 1px solid #ffffffc9;
+  box-shadow: inset 0 1px 0 #fff; font-size: 16px;
+}
+body.pilot-commercial .mini-schedule-day { font-size: 23px; }
+body.pilot-commercial .mini-schedule-track {
+  height: 104px; overflow: visible;
+  background: #ffffff59; border: 1px solid #ffffffa6; border-radius: 16px;
+}
+body.pilot-commercial .mini-schedule-event {
+  top: 7px; bottom: 7px; padding: 8px 7px 24px;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 #ffffffa6, 0 5px 12px #244b7910;
+}
+body.pilot-commercial .mini-event-class { line-height: 1.08; }
+body.pilot-commercial .mini-event-time { bottom: 7px; font-size: 12px; opacity: .85; }
+body.pilot-commercial .mini-schedule-event.duty-period {
+  top: auto; bottom: 0; height: 25px; padding: 3px 4px;
+  border-radius: 7px; background: #ffd5d0ef;
+}
+body.pilot-commercial #mini-now-time {
+  top: -32px; padding: 5px 10px;
+  color: #fff; background: linear-gradient(135deg, #f44d59, #dc283e);
+  border: 1px solid #ffffffaa; border-radius: 9px;
+  font-size: 13px; line-height: 18px; box-shadow: 0 4px 12px #e4484833;
+}
+body.pilot-commercial #mini-now-line { top: 0; bottom: 0; }
+body.pilot-commercial #mini-now-line::before { top: 0; }
+body.pilot-commercial .card {
+  border-radius: 28px; padding: 24px 16px;
+  background: linear-gradient(145deg, #ffffffad, #ffffff52);
+  backdrop-filter: blur(22px) saturate(135%); border: 1px solid #ffffffd9;
+  box-shadow: inset 0 1px 0 #fff, 0 18px 38px #28477418;
+}
+body.pilot-commercial .card.active { background: linear-gradient(145deg, #ffffffe6, #e6f2ffb3); }
+body.pilot-commercial .card.active::before { border-radius: 30px; }
+body.pilot-commercial footer {
+  background: linear-gradient(110deg, #ffffffa6, #eaf3ff8c);
+  backdrop-filter: blur(26px) saturate(145%); border-top: 1px solid #ffffffcc;
+}
+body.pilot-commercial .mode-switch {
+  background: #ffffff73; border: 1px solid #ffffffcc; border-radius: 17px;
+  box-shadow: inset 0 1px 0 #fff, 0 8px 24px #25486c10;
+}
+@media (max-width: 1000px) {
+  body.pilot-commercial header { gap: 12px; padding-inline: 18px; }
+  body.pilot-commercial .date-display { flex-wrap: wrap; gap: 4px 8px; }
+  body.pilot-commercial #mini-schedule { grid-template-columns: 125px minmax(0, 1fr); gap: 12px; padding-inline: 18px; }
+  body.pilot-commercial .mini-schedule-day { font-size: 19px; }
+}
+@media (max-width: 760px) {
+  body.pilot-commercial { height: auto; min-height: 100dvh; overflow: auto; }
+  body.pilot-commercial header { grid-template-columns: 1fr 1fr; }
+  body.pilot-commercial .head-label { justify-content: center !important; }
+  body.pilot-commercial .head-val { min-height: 60px; }
+  body.pilot-commercial .date-day { font-size: 18px; }
+  body.pilot-commercial #mini-schedule {
+    height: auto; flex-basis: auto; grid-template-columns: 1fr;
+    padding: 12px 16px 16px; gap: 40px; overflow-x: auto;
+  }
+  body.pilot-commercial .mini-schedule-label { flex-direction: row; align-items: center; gap: 8px; min-height: 42px; }
+  body.pilot-commercial .mini-schedule-day { margin: 0; }
+  body.pilot-commercial .mini-schedule-track { min-width: 960px; height: 104px; }
+  body.pilot-commercial main { overflow: visible; padding: 24px 16px; }
+  body.pilot-commercial .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  body.pilot-commercial .card { padding: 20px 8px; }
+  body.pilot-commercial .s-title { font-size: 24px; }
+  body.pilot-commercial .circle-wrap { width: 140px; height: 140px; }
+  body.pilot-commercial .coin { width: 108px; height: 108px; top: 16px; left: 16px; }
+}
+body.pilot-commercial .mini-event-class { width: 100%; flex: 0 0 auto; }
+body.pilot-commercial .mini-event-class { overflow-wrap: normal; text-wrap: wrap; }
+@media (max-width: 760px) { body.pilot-commercial { overflow-x: hidden; } body.pilot-commercial #mini-schedule { grid-template-columns: minmax(0, 1fr); } body.pilot-commercial .mini-schedule-label { width: 100%; } body.pilot-commercial .mode-switch { min-width: 0; } }
+/* Student lesson context: light timeline, one visual hierarchy, September 2026. */
+body.pilot-commercial #mini-schedule {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 224px;
+  flex: 0 0 224px;
+  padding: 14px 30px 12px;
+  background: linear-gradient(110deg, #ffffffa8, #f5f8ff85);
+  border-bottom: 1px solid #ffffffc4;
+  box-shadow: inset 0 1px 0 #fff9;
+}
+body.pilot-commercial .mini-schedule-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  width: auto;
+  min-height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #354967;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -.2px;
+  line-height: 24px;
+  text-transform: none;
+  text-align: left;
+}
+body.pilot-commercial .schedule-heading-icon {
+  width: 21px; height: 21px; color: #718aaa; flex: 0 0 auto;
+}
+body.pilot-commercial .mini-schedule-track {
+  flex: 0 0 148px;
+  height: 148px;
+  margin-top: 25px;
+  min-width: 0;
+  width: 100%;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+body.pilot-commercial .mini-schedule-event {
+  top: 38px; bottom: 38px;
+  padding: 7px 8px 22px;
+  border-radius: 11px;
+  border-left-width: 2px;
+  background: linear-gradient(120deg, #d5e8ffbe, #e1edff8c);
+  box-shadow: inset 0 1px 0 #ffffffa8;
+  color: #205788;
+}
+body.pilot-commercial .mini-event-class {
+  font-weight: 750;
+  letter-spacing: -.35px;
+  line-height: 1.08;
+}
+body.pilot-commercial .mini-event-time {
+  bottom: 7px;
+  left: 8px;
+  right: 8px;
+  color: #496888;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+body.pilot-commercial .mini-schedule-event.planning-period {
+  background: #e1eae688; border-left-color: #96b4a6; color: #63786e;
+}
+body.pilot-commercial .mini-schedule-event.art-period {
+  background: linear-gradient(120deg, #e7dffbc7, #ece7fa88);
+  border-left-color: #a18ad3; color: #76579c;
+}
+body.pilot-commercial .mini-schedule-event.lunch-period {
+  background: linear-gradient(120deg, #f5edcfbf, #f7f1de88);
+  border-left-color: #d7bd72; color: #8a7442;
+}
+body.pilot-commercial .mini-schedule-event.duty-period {
+  top: 91px; bottom: auto; height: 20px;
+  padding: 2px 4px; border-radius: 6px;
+  background: #ffe6def5; border-left-color: #df8f76;
+  color: #a45039; z-index: 8;
+  box-shadow: 0 2px 6px #7a372016;
+}
+body.pilot-commercial .mini-class-context {
+  position: absolute;
+  height: 33px;
+  padding: 0 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  color: #536581;
+  font-size: 12px;
+  line-height: 1.15;
+  font-weight: 550;
+}
+body.pilot-commercial .mini-context-previous { top: 0; }
+body.pilot-commercial .mini-context-next { bottom: 0; color: #385878; }
+body.pilot-commercial .mini-context-subject {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: normal;
+}
+body.pilot-commercial .mini-context-subject.is-boundary {
+  color: #78869a;
+  font-weight: 450;
+  font-style: italic;
+}
+body.pilot-commercial .mini-row-label {
+  position: absolute; left: 0; width: 5%;
+  height: 33px;
+  display: flex; align-items: center;
+  color: #8895a7; font-size: 9px;
+  font-weight: 650; letter-spacing: .7px; text-transform: uppercase;
+}
+body.pilot-commercial .mini-row-before { top: 0; }
+body.pilot-commercial .mini-row-after { bottom: 0; }
+body.pilot-commercial #mini-now-line {
+  top: 35px; bottom: 35px;
+  width: 1px;
+  background: #ec5264;
+  box-shadow: 0 0 4px #e4484833;
+}
+body.pilot-commercial #mini-now-line::before { width: 5px; height: 5px; left: -2px; top: 0; }
+body.pilot-commercial #mini-now-time {
+  top: -26px;
+  padding: 3px 8px;
+  font-size: 11px; line-height: 16px; font-weight: 700;
+  border-radius: 7px;
+  background: #e75a6b;
+  box-shadow: 0 3px 9px #cc465824;
+}
+@media (min-width: 761px) and (max-height: 820px) {
+  body.pilot-commercial main { padding: 10px 30px; }
+  body.pilot-commercial .card { padding: 14px 12px; }
+  body.pilot-commercial .circle-wrap { width: 120px; height: 120px; }
+  body.pilot-commercial .coin { width: 92px; height: 92px; top: 14px; left: 14px; }
+  body.pilot-commercial .s-title { margin-bottom: 9px; font-size: 28px; }
+  body.pilot-commercial .time-left { font-size: 36px; margin-top: 8px; line-height: 1.15; }
+}
+@media (max-width: 760px) {
+  body.pilot-commercial #mini-schedule {
+    height: 224px; flex-basis: 224px; padding: 12px 16px;
+    overflow-x: auto; overflow-y: hidden;
+  }
+  body.pilot-commercial .mini-schedule-label { position: sticky; left: 0; flex: 0 0 24px; }
+  body.pilot-commercial .mini-schedule-track { width: 1120px; min-width: 1120px; flex-basis: 148px; }
+}
+
+/* Compact schedule with its title between the context row labels. */
+body.pilot-commercial header .head-label,
+body.pilot-commercial header > div:last-child .head-label {
+  justify-content: center;
+  margin-right: 0;
+}
+body.pilot-commercial #mini-schedule {
+  height: 192px;
+  flex-basis: 192px;
+  padding-top: 28px;
+  padding-bottom: 16px;
+}
+body.pilot-commercial .mini-schedule-track { margin-top: 0; }
+body.pilot-commercial .mini-schedule-track .mini-schedule-label {
+  position: absolute;
+  top: 38px;
+  left: 0;
+  width: 5%;
+  height: 72px;
+  min-height: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding-right: 5px;
+  box-sizing: border-box;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+body.pilot-commercial .mini-schedule-label .schedule-heading-icon { width: 17px; height: 17px; }
+body.pilot-commercial #mute-button[aria-pressed="true"] {
+  background: #ffe1e5;
+  box-shadow: 0 0 0 2px #df697b, 0 8px 22px #7e27331a;
+}
+
+/* Period markers and a moving light around the current lesson. */
+@property --period-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes period-orbit { to { --period-angle: 360deg; } }
+body.pilot-commercial #mini-schedule { height: 212px; flex-basis: 212px; }
+body.pilot-commercial .mini-schedule-track { height: 168px; flex-basis: 168px; }
+body.pilot-commercial .mini-schedule-event { top: 58px; }
+body.pilot-commercial .mini-schedule-event.duty-period { top: 111px; }
+body.pilot-commercial .mini-schedule-track .mini-schedule-label { top: 58px; }
+body.pilot-commercial #mini-now-line { top: 55px; }
+body.pilot-commercial .mini-period-label {
+  position: absolute; top: 35px; height: 19px;
+  text-align: center; color: #49627f; font-size: 12px;
+  font-weight: 800; letter-spacing: 1px; line-height: 19px;
+}
+body.pilot-commercial .mini-schedule-event.is-current-period {
+  overflow: visible;
+  box-shadow: 0 0 16px #689fff55, inset 0 0 20px #ffffffa0;
+}
+body.pilot-commercial .mini-schedule-event.is-current-period::after {
+  content: ''; position: absolute; inset: -3px; border-radius: 14px;
+  padding: 3px; pointer-events: none;
+  background: conic-gradient(from var(--period-angle), #37dfff, #546bff, #c45cff, #ff6ba9, #ffd86b, #37dfff);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: period-orbit 3s linear infinite;
+}
+.mini-firework-spark {
+  position: absolute; z-index: 20; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--spark-color);
+  box-shadow: 0 0 7px var(--spark-color); pointer-events: none;
+  animation: mini-firework 1100ms ease-out both;
+}
+@keyframes mini-firework {
+  0% { transform: translate(0, 0) scale(.2); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translate(var(--spark-x), var(--spark-y)) scale(.15); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.pilot-commercial .mini-schedule-event.is-current-period::after { animation: none; }
+  .mini-firework-spark { display: none; }
+}
+
+/* Larger period names, without the previous-lesson row. */
+body.pilot-commercial #mini-schedule { height: 182px; flex-basis: 182px; }
+body.pilot-commercial .mini-schedule-track { height: 138px; flex-basis: 138px; }
+body.pilot-commercial .mini-period-label {
+  top: 0; height: 24px; line-height: 24px;
+  font-size: 16px; letter-spacing: .1px;
+}
+body.pilot-commercial .mini-schedule-event { top: 28px; }
+body.pilot-commercial .mini-schedule-event.duty-period { top: 81px; }
+body.pilot-commercial .mini-schedule-track .mini-schedule-label { top: 28px; }
+body.pilot-commercial #mini-now-line { top: 25px; }
+
+/* Silver heartbeat and cool flame aura for the live lesson. */
+body.pilot-commercial .mini-schedule-event.is-current-period {
+  background: linear-gradient(135deg, #ffffff, #e3f7ff 45%, #f1eaff 78%, #ffffff);
+  animation: live-heartbeat 2.8s ease-in-out infinite;
+  z-index: 7;
+}
+body.pilot-commercial .is-current-period .mini-event-class {
+  color: #245d8a;
+  background: linear-gradient(110deg, #245d8a 12%, #427c9f 26%, #356b91 38%, #645397 49%, #285d86 65%, #427c9f 78%);
+  background-size: 260% 100%;
+  background-clip: text; -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 #ffffffcc);
+  animation: silver-sweep 3.6s linear infinite;
+}
+body.pilot-commercial .is-current-period .mini-event-time { color: #496888; }
+body.pilot-commercial .mini-schedule-event.is-current-period::before {
+  content: ''; position: absolute; inset: -6px; border-radius: 16px;
+  pointer-events: none; z-index: -1;
+  background: conic-gradient(from var(--period-angle), transparent, #56dfff99, transparent 28%, #d7f7ffbb, transparent 55%, #7f87ffaa, transparent 80%, #56dfff99);
+  filter: blur(9px);
+  animation: period-orbit 4s linear infinite, flame-breathe 1.4s ease-in-out infinite alternate;
+}
+@keyframes silver-sweep { to { background-position: -260% 0; } }
+@keyframes live-heartbeat {
+  0%, 38%, 100% { transform: scale(1); box-shadow: 0 0 12px #80caff50; }
+  14% { transform: scale(1.025); box-shadow: 0 0 22px #8dddff99; }
+  23% { transform: scale(1); }
+  30% { transform: scale(1.018); box-shadow: 0 0 18px #bac8ff80; }
+}
+@keyframes flame-breathe { to { opacity: .6; filter: blur(6px); } }
+body.pilot-commercial footer { overflow: visible; z-index: 30; }
+.volume-control { position: relative; flex: 0 0 auto; }
+#volume-panel {
+  position: absolute; right: 0; bottom: calc(100% + 18px);
+  width: min(290px, calc(100vw - 32px)); box-sizing: border-box;
+  padding: 20px; border-radius: 20px; color: #203754;
+  background: linear-gradient(135deg, #fffffff5, #e7f1fff0);
+  border: 1px solid #fff; backdrop-filter: blur(24px);
+  box-shadow: 0 16px 50px #142d5540, inset 0 1px 0 #fff;
+}
+#volume-panel[hidden] { display: none; }
+.volume-heading { display: flex; justify-content: space-between; font-size: 16px; font-weight: 750; margin-bottom: 14px; }
+#volume-value { font-variant-numeric: tabular-nums; color: #526e8e; }
+.volume-row { display: flex; align-items: center; gap: 14px; }
+#volume-mute { width: 42px; height: 42px; flex: 0 0 auto; border: 1px solid #d0dfef; border-radius: 12px; background: #fff9; font-size: 22px; cursor: pointer; }
+#volume-mute[aria-pressed="true"] { background: #ffe1e5; border-color: #e2a1b0; }
+#volume-slider { --volume: 100%; width: 100%; min-width: 0; height: 6px; appearance: none; border-radius: 10px; background: linear-gradient(to right, #287ee8 var(--volume), #c8d6e6 var(--volume)); cursor: pointer; }
+#volume-slider::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #287ee8; border: 4px solid white; box-shadow: 0 1px 6px #315a8540; }
+#volume-slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #287ee8; border: 4px solid white; }
+.volume-caption { display: block; margin-top: 13px; font-size: 12px; color: #637b95; }
+#volume-control button:focus-visible, #volume-slider:focus-visible { outline: 3px solid #458dec; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  body.pilot-commercial .mini-schedule-event.is-current-period,
+  body.pilot-commercial .mini-schedule-event.is-current-period::before,
+  body.pilot-commercial .is-current-period .mini-event-class { animation: none; }
+}
+
+/* The current period heading beats twice, then rests. */
+body.pilot-commercial .mini-period-label.is-current-label {
+  color: #286aa3;
+  transform-origin: center;
+  animation: period-label-heartbeat 2.8s ease-in-out infinite;
+}
+@keyframes period-label-heartbeat {
+  0%, 38%, 100% { transform: scale(1); text-shadow: 0 0 0 transparent; }
+  14% { transform: scale(1.12); text-shadow: 0 0 12px #68caff99; }
+  23% { transform: scale(1); }
+  30% { transform: scale(1.08); text-shadow: 0 0 9px #8abfff88; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.pilot-commercial .mini-period-label.is-current-label { animation: none; }
+}
+
+/* Keep the clock marker above lesson effects and transition fireworks. */
+body.pilot-commercial #mini-now-line {
+  top: 0; bottom: 0; width: 4px; z-index: 40;
+  transform: translateX(-50%); border-radius: 4px;
+  background: #ef233c;
+  box-shadow: 0 0 0 1px #ffffffee, 0 0 9px #ef233c88;
+  pointer-events: none;
+}
+body.pilot-commercial #mini-now-line::before {
+  top: -2px; left: -3px; width: 10px; height: 10px;
+  background: #ef233c; border: 2px solid white; box-sizing: border-box;
+  box-shadow: 0 0 8px #ef233c88;
+}
+body.pilot-commercial #mini-now-time {
+  top: -27px; z-index: 41; padding: 3px 9px;
+  font-size: 13px; line-height: 18px; font-weight: 850;
+  color: white; background: #df1732; border: 1px solid white;
+  box-shadow: 0 3px 10px #ad183b45;
+  pointer-events: none;
+}
+
+/* Individual changing clock/date characters pulse without moving the layout. */
+.clock-character {
+  display: inline-block;
+  transform-origin: center;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+}
+#tDisp, #dDisp { font-variant-numeric: tabular-nums; }
+
+body.pilot-commercial #tDisp { gap: 0; }
+body.pilot-commercial #tDisp::before { margin-right: 6px; }
+
+/* Original school bell schedule, available from the bottom navigation. */
+#bell-schedule-dialog {
+  width: min(1320px, calc(100vw - 32px)); max-width: none;
+  max-height: calc(100dvh - 32px); padding: 0; margin: auto;
+  border: 1px solid #fff; border-radius: 20px;
+  color: #233e60; background: #f2f7ff;
+  box-shadow: 0 24px 90px #0d244966; overflow: hidden;
+}
+#bell-schedule-dialog::backdrop { background: #0c203b80; backdrop-filter: blur(8px); }
+.bell-schedule-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; }
+#bell-schedule-title { font-size: 20px; margin: 0; }
+#bell-schedule-title small { font-size: 13px; color: #637b95; margin-left: 10px; white-space: nowrap; }
+.bell-schedule-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.bell-schedule-actions button { border: 1px solid #ccdaeb; background: #fff; color: #284b73; padding: 9px 12px; border-radius: 10px; font-size: 14px; cursor: pointer; }
+.bell-schedule-image-wrap { overflow: auto; max-height: calc(100dvh - 112px); padding: 0 12px 12px; }
+.bell-schedule-image-wrap img { display: block; width: 100%; height: auto; }
+#bell-schedule-dialog.is-zoomed img { width: 180%; min-width: 1251px; max-width: none; }
+@media (max-width: 600px) {
+  .bell-schedule-toolbar { padding: 12px; }
+  #bell-schedule-title { font-size: 16px; }
+  #bell-schedule-title small { display: block; margin: 3px 0 0; }
+}
+
+body.pilot-commercial .brand-kicker { text-transform: none; }

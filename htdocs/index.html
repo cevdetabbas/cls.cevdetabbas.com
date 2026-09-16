@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mr. Oz Tech Zone Elite</title>
+  <title>Technology Applications with Mr. Oz</title>
   <meta name="description" content="Pilot CLS classroom command center for real-time session orchestration." />
   <meta name="theme-color" content="#07111f" />
   <meta name="robots" content="noindex,nofollow" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="pilot.css?v=20260826" />
+  <link rel="stylesheet" href="pilot.css?v=20260916-brand12" />
+  <script src="class-transitions.js?v=20260915-context2"></script>
   <style>
     :root {
       --bg: #f5f5f7;
@@ -701,12 +702,12 @@
 <body id="body-main">
 
   <header>
-    <div><span class="head-label">Date:</span><span class="head-val" id="dDisp">--.--.----</span></div>
-    <h1>Mr. Oz Tech Zone Elite <span id="mode-title">REAL</span><span id="class-badge" style="display:none; background:var(--blue); color:#fff; padding:2px 12px; border-radius:10px; font-size:20px; font-weight:800; margin-left:10px; vertical-align:middle;"></span><span class="brand-kicker">Classroom orchestration system</span></h1>
-    <div style="text-align: right;"><span class="head-label">Time:</span><span class="head-val" id="tDisp">00:00:00</span></div>
+    <div><span class="head-label"><svg class="head-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2m-8 3h2"/></svg>Date</span><span class="head-val date-display"><span id="dDisp">--.--.----</span><span class="date-day" id="dayDisp">---</span></span></div>
+    <h1>Technology Applications <span id="mode-title">REAL</span><span id="class-badge" style="display:none; background:var(--blue); color:#fff; padding:2px 12px; border-radius:10px; font-size:20px; font-weight:800; margin-left:10px; vertical-align:middle;"></span><span class="brand-kicker">with Mr. Oz</span></h1>
+    <div style="text-align: right;"><span class="head-label"><svg class="head-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2" stroke-linecap="round" stroke-linejoin="round"/></svg>Time</span><span class="head-val" id="tDisp">00:00:00</span></div>
   </header>
 
-  <div id="flight-deck">
+  <div id="flight-deck" hidden aria-hidden="true">
     <div class="deck-lbl" id="deck-label">Next Class Deploys In</div>
     <div id="slotTime" class="slot-timer">00:00:00</div>
     <div class="class-transition" id="class-transition">
@@ -717,11 +718,13 @@
   </div>
 
   <div id="mini-schedule">
+    <div class="mini-schedule-track" id="mini-schedule-track" role="group" aria-label="Today’s classes with next lessons below">
+
     <div class="mini-schedule-label">
-      Today
-      <span class="mini-schedule-day" id="mini-schedule-day">—</span>
+      <svg class="schedule-heading-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M7 2v4m10-4v4M3 10h18m-13 4h3m3 0h2m-8 3h3"/></svg>
+      <span>Today's <span id="mini-schedule-day">schedule</span></span>
     </div>
-    <div class="mini-schedule-track" id="mini-schedule-track">
+      <span class="mini-row-label mini-row-after" aria-hidden="true">After</span>
       <div id="mini-now-line"></div>
       <div id="mini-now-time"></div>
     </div>
@@ -845,22 +848,49 @@
   </main>
 
   <footer>
-    <div class="mode-switch">
-      <button class="sw-btn" onclick="location.href='index.html'">Real</button>
-      <button class="sw-btn" onclick="location.href='simulation.html'">Sim</button>
-      <button class="sw-btn" onclick="location.href='flash.html'">Flash</button>
-      <button class="sw-btn" id="schedule-button" onclick="toggleSchedule()">Schedule</button>
-      <button class="sw-btn" id="history-button" onclick="toggleHistory()">History</button>
-    </div>
-
-    <div class="mode-tools" id="mode-tools">
-      <button onclick="playChime()" style="background:none; border:none; font-size:24px; cursor:pointer; margin-left:10px;">🔔</button>
-    </div>
-
-    <div style="display: flex; gap: 20px;">
+    <div class="status-panel">
       <div id="status-text" style="font-size: 14px; font-weight: 700; color: var(--muted);">REAL TIME SYNC ACTIVE</div>
     </div>
+
+    <div class="mode-tools" id="mode-tools"></div>
+
+    <div class="footer-actions">
+      <div class="mode-switch">
+        <button class="sw-btn" onclick="location.href='index.html'">Real</button>
+        <button class="sw-btn" onclick="location.href='simulation.html'">Sim</button>
+        <button class="sw-btn" onclick="location.href='flash.html'">Flash</button>
+        <button class="sw-btn" id="schedule-button" onclick="toggleSchedule()">Schedule</button>
+        <button class="sw-btn" id="bell-schedule-button" onclick="document.getElementById('bell-schedule-dialog').showModal()" aria-haspopup="dialog">Bell Schedule</button>
+        <button class="sw-btn" id="history-button" onclick="toggleHistory()">History</button>
+      </div>
+
+      <button class="bell-bubble" type="button" onclick="playChime()" aria-label="Play bell">🔔</button>
+      <div class="volume-control" id="volume-control">
+        <button class="bell-bubble" id="mute-button" type="button" onclick="toggleVolumePanel()" aria-label="Sound settings" aria-expanded="false" aria-controls="volume-panel" title="Sound settings">🔊</button>
+        <div id="volume-panel" role="dialog" aria-label="Sound settings" hidden>
+          <div class="volume-heading"><span>Volume</span><output id="volume-value" for="volume-slider">100%</output></div>
+          <div class="volume-row">
+            <button id="volume-mute" type="button" onclick="toggleMute()" aria-label="Mute sound" aria-pressed="false" title="Mute sound">🔊</button>
+            <input id="volume-slider" type="range" min="0" max="100" value="100" step="1" aria-label="Volume" oninput="setSoundVolume(this.value)">
+          </div>
+          <span class="volume-caption">Bell &amp; announcements</span>
+        </div>
+      </div>
+    </div>
   </footer>
+
+  <dialog id="bell-schedule-dialog" aria-labelledby="bell-schedule-title">
+    <div class="bell-schedule-toolbar">
+      <h2 id="bell-schedule-title">Bell Schedule <small>HSA-SA 25–26</small></h2>
+      <div class="bell-schedule-actions">
+        <button type="button" id="bell-schedule-zoom" aria-pressed="false" onclick="toggleBellScheduleZoom()">Zoom in</button>
+        <button type="button" aria-label="Close Bell Schedule" onclick="document.getElementById('bell-schedule-dialog').close()">✕</button>
+      </div>
+    </div>
+    <div class="bell-schedule-image-wrap" tabindex="0" aria-label="Bell schedule image; scroll to view when zoomed">
+      <img src="bell-schedule.png" width="1251" height="726" alt="HSA-SA 25–26 bell schedule: Elementary School PreK–5, Middle School 6–8, and High School 9–12. Monday–Thursday and Friday schedules, breakfast, passing periods, lunch, and after-school times.">
+    </div>
+  </dialog>
 
   <script>
     const mins = [3, 33, 10, 2], names = ["Login", "Learning", "Typing", "Logout"];
@@ -881,6 +911,7 @@
     let historyBuilt = false;
     let activeHistoryIndex = 0;
     let miniScheduleDay = null;
+    let miniScheduleFitFrame = 0;
     let activeIdx = -1, audioCtx = null, voices = [];
     const animContainer = document.getElementById('animation-container');
     const mainStage = document.getElementById('main-stage');
@@ -1581,13 +1612,46 @@
       area.appendChild(nowLine);
     }
 
+    function getStudentClassContext(day, item) {
+      if (item.type !== 'class' || typeof studentClassTransitions === 'undefined') return null;
+      const context = studentClassTransitions[day]?.[getPeriodNumber(item)];
+      // A later staff timetable change must never display another class's context.
+      return context?.assignment === getClassLabel(day, item) ? context : null;
+    }
+
+    function appendStudentClassContext(track, day, item, left, width) {
+      const context = getStudentClassContext(day, item);
+      if (!context) return;
+      ['next'].forEach(direction => {
+        const entries = context[direction];
+        const node = document.createElement('div');
+        node.className = 'mini-class-context mini-context-' + direction;
+        node.style.left = left + '%';
+        node.style.width = width + '%';
+        const boundary = direction === 'previous' ? 'Start of day' : 'End of day';
+        const sameSubject = entries.every(entry => entry.subject === entries[0].subject);
+        const visibleEntries = sameSubject ? [entries[0]] : entries;
+        const spoken = entries.map(entry => entry.className + ': ' + (entry.subject || boundary)).join('; ');
+        node.setAttribute('aria-label', (direction === 'previous' ? 'Previous lesson: ' : 'Next lesson: ') + spoken);
+        node.title = node.getAttribute('aria-label');
+        visibleEntries.forEach(entry => {
+          const label = document.createElement('span');
+          label.className = 'mini-context-subject';
+          const text = entry.subject || boundary;
+          if (!entry.subject) label.classList.add('is-boundary');
+          label.textContent = (sameSubject ? '' : entry.className + ': ') + text;
+          node.appendChild(label);
+        });
+        track.appendChild(node);
+      });
+    }
+
     function buildMiniSchedule(date) {
       const day = date.getDay();
       const track = document.getElementById('mini-schedule-track');
-      track.querySelectorAll('.mini-schedule-event').forEach(event => event.remove());
+      track.querySelectorAll('.mini-schedule-event, .mini-class-context, .mini-period-label').forEach(event => event.remove());
       miniScheduleDay = dateKey(date);
-      document.getElementById('mini-schedule-day').textContent =
-        getCalendarStatusLabel(date);
+      document.getElementById('mini-schedule-day').textContent = 'schedule';
 
       const daySchedule = getLiveDisplayScheduleForDate(date);
       if (!daySchedule.length) return;
@@ -1602,13 +1666,127 @@
         event.style.left = `${left}%`;
         event.style.width = `${width}%`;
         event.title = getScheduleEventTitle(day, item);
+        event.dataset.start = start;
+        event.dataset.end = end;
+        if (item.type === 'class') {
+          event.dataset.period = getPeriodNumber(item);
+          const period = document.createElement('span');
+          period.className = 'mini-period-label';
+          period.dataset.period = getPeriodNumber(item);
+          period.style.left = left + '%';
+          period.style.width = width + '%';
+          period.textContent = 'Period ' + getPeriodNumber(item);
+          track.appendChild(period);
+        }
         event.innerHTML = `
           <div class="mini-event-class">${eventLabel}</div>
           <div class="mini-event-time">${item.start}</div>`;
         track.appendChild(event);
+        appendStudentClassContext(track, day, item, left, width);
       });
+      scheduleMiniScheduleFit();
     }
 
+    function scheduleMiniScheduleFit() {
+      cancelAnimationFrame(miniScheduleFitFrame);
+      miniScheduleFitFrame = requestAnimationFrame(fitMiniScheduleText);
+    }
+
+    function fitMiniScheduleText() {
+      const entries = Array.from(document.querySelectorAll('.mini-schedule-event')).map(event => {
+        const title = event.querySelector('.mini-event-class');
+        const time = event.querySelector('.mini-event-time');
+        if (!title) return null;
+
+        title.style.fontSize = '';
+        title.style.lineHeight = '';
+        title.style.whiteSpace = '';
+        if (time) {
+          time.style.fontSize = '';
+          time.style.lineHeight = '';
+          time.style.marginTop = '';
+        }
+
+        const eventStyle = getComputedStyle(event);
+        const width = event.clientWidth
+          - parseFloat(eventStyle.paddingLeft)
+          - parseFloat(eventStyle.paddingRight);
+        const height = event.clientHeight
+          - parseFloat(eventStyle.paddingTop)
+          - parseFloat(eventStyle.paddingBottom)
+          - 2;
+        if (width <= 8 || height <= 8) return null;
+
+        const isDuty = event.classList.contains('duty-period');
+        const timeVisible = time && getComputedStyle(time).display !== 'none';
+        return { event, title, time, width, height, isDuty, timeVisible };
+      }).filter(Boolean);
+
+      if (!entries.length) return;
+
+      const applySize = (entry, size) => {
+        entry.title.style.fontSize = `${size}px`;
+        entry.title.style.lineHeight = '1.08';
+        entry.title.style.whiteSpace = 'normal';
+        if (entry.timeVisible) {
+          entry.time.style.fontSize = `${Math.max(11, Math.min(14, Math.round(size * 0.48)))}px`;
+          entry.time.style.lineHeight = '1';
+          entry.time.style.marginTop = '0';
+        }
+      };
+
+      const fitsSize = (entry, size) => {
+        applySize(entry, size);
+        return entry.title.scrollWidth <= entry.title.clientWidth + 1 &&
+          entry.title.scrollHeight <= entry.height + 1;
+      };
+
+      // Fit each event independently; duty must not shrink the class labels.
+      entries.forEach(entry => {
+        const minSize = entry.isDuty ? 8 : 10;
+        const maxByHeight = entry.height * (entry.isDuty ? 1.05 : 1.08);
+        let low = minSize;
+        let high = Math.max(low, Math.min(entry.isDuty ? 15 : 28, Math.floor(maxByHeight)));
+        let best = low;
+
+        while (low <= high) {
+          const mid = Math.floor((low + high) / 2);
+          if (fitsSize(entry, mid)) {
+            best = mid;
+            low = mid + 1;
+          } else {
+            high = mid - 1;
+          }
+        }
+        applySize(entry, best);
+      });
+
+
+    }
+
+    let previousMiniMoment = null;
+    function celebrateMiniPeriod(event) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const track = document.getElementById('mini-schedule-track');
+      const center = parseFloat(event.style.left) + parseFloat(event.style.width) / 2;
+      for (let burst = 0; burst < 3; burst++) {
+        for (let i = 0; i < 18; i++) {
+          const spark = document.createElement('i');
+          const angle = i * Math.PI * 2 / 18;
+          const distance = 30 + Math.random() * 38;
+          spark.className = 'mini-firework-spark';
+          spark.setAttribute('aria-hidden', 'true');
+          spark.style.left = Math.max(3, Math.min(97, center + (burst - 1) * 4)) + '%';
+          spark.style.top = (35 + burst * 16) + 'px';
+          spark.style.setProperty('--spark-x', Math.cos(angle) * distance + 'px');
+          spark.style.setProperty('--spark-y', Math.sin(angle) * distance + 'px');
+          spark.style.setProperty('--spark-color', `hsl(${i * 20 + burst * 45} 95% 58%)`);
+          spark.style.animationDelay = burst * 180 + 'ms';
+          track.appendChild(spark);
+          setTimeout(() => spark.remove(), 1800);
+        }
+      }
+    }
     function updateMiniSchedule(date) {
       if (miniScheduleDay !== dateKey(date)) buildMiniSchedule(date);
       const line = document.getElementById('mini-now-line');
@@ -1617,17 +1795,30 @@
       const inRange = isSchoolDay(date) &&
         seconds >= scheduleStartSeconds && seconds <= scheduleEndSeconds;
 
-      if (!inRange) {
-        line.style.display = 'none';
-        label.style.display = 'none';
-        return;
-      }
-
-      const left = (seconds - scheduleStartSeconds) / (scheduleEndSeconds - scheduleStartSeconds) * 100;
+      const moment = date.getTime();
+      document.querySelectorAll('.mini-schedule-event[data-period]').forEach(event => {
+        const active = inRange && seconds >= Number(event.dataset.start) && seconds < Number(event.dataset.end);
+        event.classList.toggle('is-current-period', active);
+        const periodLabel = document.querySelector('.mini-period-label[data-period="' + event.dataset.period + '"]');
+        if (periodLabel) periodLabel.classList.toggle('is-current-label', active);
+        if (active) event.setAttribute('aria-current', 'time');
+        else event.removeAttribute('aria-current');
+        const boundary = new Date(date);
+        boundary.setHours(0, 0, Number(event.dataset.start), 0);
+        if (active && previousMiniMoment !== null && moment > previousMiniMoment &&
+            moment - previousMiniMoment < 10000 && previousMiniMoment < boundary.getTime() && moment >= boundary.getTime()) {
+          celebrateMiniPeriod(event);
+        }
+      });
+      previousMiniMoment = moment;
+      const left = Math.max(0, Math.min(100,
+        (seconds - scheduleStartSeconds) / (scheduleEndSeconds - scheduleStartSeconds) * 100));
       line.style.display = 'block';
-      line.style.left = `${left}%`;
+      line.style.left = 'clamp(2px, ' + left + '%, calc(100% - 2px))';
       label.style.display = 'block';
-      label.style.left = `${left}%`;
+      label.style.left = 'clamp(46px, ' + left + '%, calc(100% - 46px))';
+      label.title = seconds < scheduleStartSeconds ? 'Current time — before the schedule' :
+        seconds > scheduleEndSeconds ? 'Current time — after the schedule' : 'Current time';
       label.textContent = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
     }
 
@@ -1868,6 +2059,8 @@
           <button class="tool-btn" onclick="adjustVirtualTime(300)">+5m</button>
           <button class="tool-btn" onclick="adjustVirtualTime(3600)">+1h</button>
           <button class="tool-btn" onclick="jumpToSession(0)">First Class</button>`;
+      } else {
+        tools.innerHTML = '';
       }
       document.getElementById('status-text').textContent =
         mode === 'real' ? 'REAL TIME SYNC ACTIVE' :
@@ -1952,29 +2145,85 @@
       }
     }
 
+    let soundMuted = false, soundVolume = 1, lastSoundVolume = 1, masterGain = null;
+    function toggleVolumePanel(force) {
+      const panel = document.getElementById('volume-panel');
+      const open = typeof force === 'boolean' ? force : panel.hidden;
+      panel.hidden = !open;
+      document.getElementById('mute-button').setAttribute('aria-expanded', String(open));
+      if (open) document.getElementById('volume-slider').focus();
+    }
+    function syncSoundControls() {
+      const silent = soundMuted || soundVolume === 0;
+      const level = silent ? 0 : Math.round(soundVolume * 100);
+      const icon = silent ? '🔇' : level < 50 ? '🔉' : '🔊';
+      document.getElementById('mute-button').textContent = icon;
+      const mute = document.getElementById('volume-mute');
+      mute.textContent = icon;
+      mute.setAttribute('aria-pressed', String(silent));
+      mute.setAttribute('aria-label', silent ? 'Unmute sound' : 'Mute sound');
+      mute.title = silent ? 'Unmute sound' : 'Mute sound';
+      document.getElementById('volume-slider').value = level;
+      document.getElementById('volume-slider').style.setProperty('--volume', level + '%');
+      document.getElementById('volume-value').textContent = level + '%';
+      if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(level / 100, audioCtx.currentTime, .02);
+      if (silent) {
+        announcementToken++;
+        window.speechSynthesis.cancel();
+      }
+    }
+    function toggleMute() {
+      if (soundMuted || soundVolume === 0) {
+        soundMuted = false;
+        soundVolume = soundVolume || lastSoundVolume;
+      } else soundMuted = true;
+      syncSoundControls();
+    }
+    function setSoundVolume(value) {
+      const volume = Number(value);
+      if (!Number.isFinite(volume)) return;
+      soundVolume = Math.max(0, Math.min(100, volume)) / 100;
+      if (soundVolume > 0) lastSoundVolume = soundVolume;
+      soundMuted = soundVolume === 0;
+      syncSoundControls();
+    }
+    document.addEventListener('pointerdown', event => {
+      if (!event.target.closest('#volume-control')) toggleVolumePanel(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !document.getElementById('volume-panel').hidden) {
+        toggleVolumePanel(false);
+        document.getElementById('mute-button').focus();
+      }
+    });
     function getAudio() {
-      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = soundMuted ? 0 : soundVolume;
+        masterGain.connect(audioCtx.destination);
+      }
       if(audioCtx.state === 'suspended') audioCtx.resume();
       return audioCtx;
     }
-
     function playChime() {
+      if (soundMuted) return;
       const ctx = getAudio(); const now = ctx.currentTime + 0.1; 
       [554, 440, 329, 277].forEach((f, i) => {
         const o = ctx.createOscillator(); const g = ctx.createGain();
         o.frequency.setValueAtTime(f, now + i * 0.45); g.gain.setValueAtTime(0, now + i * 0.45);
         g.gain.linearRampToValueAtTime(0.2, now + i * 0.45 + 0.05); g.gain.exponentialRampToValueAtTime(0.01, now + (i + 1.2) * 0.85);
-        o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.45); o.stop(now + (i + 1.2) * 0.85);
+        o.connect(g); g.connect(masterGain); o.start(now + i * 0.45); o.stop(now + (i + 1.2) * 0.85);
       });
     }
 
     async function announce(idx, dur, isPreK2) {
       const token = ++announcementToken;
       await new Promise(r => setTimeout(r, 100));
-      if (token !== announcementToken) return;
+      if (token !== announcementToken || soundMuted) return;
       playChime(); createFirework();
       await new Promise(r => setTimeout(r, 2300));
-      if (token !== announcementToken) return;
+      if (token !== announcementToken || soundMuted) return;
       let msg = "";
       if (idx === 0) msg = "Please login to your accounts.";
       else if (idx === 1) msg = `Dear students you can start working on learning.com right now. this session is going to take ${dur} min. Please do not remove any equipment, mouse, keyboard, headphones, from the desktop computers. If you need anything please ask your teacher for assistance.`;
@@ -1988,13 +2237,54 @@
       else if (idx === 3) msg = "Dear Students. The class is over now, please log out from your accounts, close your chromebooks, organize your desk,.. Please Stand up Push your chairs And stand up right next to your chair. Please wait until your teacher dismiss you. Have a wonderful day";
       
       const utterance = new SpeechSynthesisUtterance(msg); utterance.voice = getBestVoice();
-      utterance.rate = 0.9; window.speechSynthesis.speak(utterance);
+      utterance.volume = soundMuted ? 0 : soundVolume; utterance.rate = 0.9; window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleBellScheduleZoom() {
+      const dialog = document.getElementById('bell-schedule-dialog');
+      const zoomed = dialog.classList.toggle('is-zoomed');
+      const button = document.getElementById('bell-schedule-zoom');
+      button.textContent = zoomed ? 'Fit to window' : 'Zoom in';
+      button.setAttribute('aria-pressed', String(zoomed));
+    }
+
+    function updatePulsingDisplay(id, value) {
+      const display = document.getElementById(id);
+      if (display.dataset.displayValue === value) return;
+      const previous = display.dataset.displayValue;
+      const chars = Array.from(value);
+      if (display.children.length !== chars.length) {
+        display.replaceChildren(...chars.map(() => {
+          const span = document.createElement('span');
+          span.className = 'clock-character';
+          span.setAttribute('aria-hidden', 'true');
+          return span;
+        }));
+      }
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      chars.forEach((char, index) => {
+        const span = display.children[index];
+        span.textContent = char;
+        if (previous !== undefined && Array.from(previous)[index] !== char && /[\p{L}\p{N}]/u.test(char) && !reduceMotion) {
+          span.getAnimations().forEach(animation => animation.cancel());
+          span.animate([
+            { transform: 'scale(1)', offset: 0 },
+            { transform: 'scale(1.16)', textShadow: '0 0 9px #60baff80', offset: .22 },
+            { transform: 'scale(1)', offset: .42 },
+            { transform: 'scale(1.10)', textShadow: '0 0 6px #60baff60', offset: .64 },
+            { transform: 'scale(1)', textShadow: 'none', offset: 1 }
+          ], { duration: 650, easing: 'ease-in-out' });
+        }
+      });
+      display.dataset.displayValue = value;
+      display.setAttribute('aria-label', value);
     }
 
     function tick() {
       const now = getCurrentTime();
-      document.getElementById('dDisp').textContent = `${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}.${now.getFullYear()}`;
-      document.getElementById('tDisp').textContent = now.toLocaleTimeString('tr-TR', {hour12:false});
+      updatePulsingDisplay('dDisp', `${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}.${now.getFullYear()}`);
+      updatePulsingDisplay('dayDisp', now.toLocaleDateString('en-US', { weekday: 'long' }));
+      updatePulsingDisplay('tDisp', now.toLocaleTimeString('tr-TR', {hour12:false}));
       updateScheduleNow(now);
       updateMiniSchedule(now);
 
@@ -2189,9 +2479,10 @@
     }
     buildSchedule();
     buildMiniSchedule(getCurrentTime());
+    window.addEventListener('resize', scheduleMiniScheduleFit);
     configureMode();
     setInterval(tick, 1000); tick();
   </script>
-  <script src="pilot.js?v=20260826"></script>
+  <script src="pilot.js?v=20260915-context2"></script>
 </body>
 </html>

@@ -25,7 +25,7 @@ function checkInlineScriptSyntax() {
     new vm.Script(code, { filename: `index-inline-${index}.js` });
   });
 
-  ['pilot.css', 'pilot.js', 'manifest.webmanifest'].forEach(asset => {
+  ['pilot.css', 'pilot.js', 'class-transitions.js', 'manifest.webmanifest'].forEach(asset => {
     if (!fs.existsSync(`htdocs/${asset}`)) fail(`Missing pilot asset: ${asset}`);
   });
 
@@ -52,7 +52,7 @@ async function checkHeaders() {
 }
 
 async function checkRoutes() {
-  for (const path of ['/', '/simulation.html', '/flash.html', '/pilot.css', '/pilot.js', '/manifest.webmanifest']) {
+  for (const path of ['/', '/simulation.html', '/flash.html', '/pilot.css', '/pilot.js', '/class-transitions.js', '/manifest.webmanifest']) {
     const response = await checkUrl(path);
     if (response.status >= 400) fail(`${path} returned ${response.status}`);
   }
