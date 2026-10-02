@@ -314,16 +314,21 @@ body.pilot-commercial footer {
 body.pilot-commercial .mode-switch {
   position: static;
   width: 100%;
-  max-width: 680px;
+  max-width: none;
   padding: 7px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.9);
   border: 1px solid rgba(7, 17, 31, 0.08);
   box-shadow: 0 10px 24px rgba(7, 17, 31, 0.08);
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  justify-content: flex-start;
+  scrollbar-width: thin;
 }
 
 body.pilot-commercial .sw-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
   min-height: 38px;
   border-radius: 9px;
   font-size: 12px;
@@ -545,7 +550,7 @@ body.pilot-commercial .bell-bubble:hover {
   body.pilot-commercial .mode-switch {
     width: auto;
     flex-wrap: nowrap;
-    justify-content: flex-end;
+    justify-content: flex-start;
     overflow-x: auto;
     scrollbar-width: thin;
   }
@@ -1050,3 +1055,115 @@ body.pilot-commercial #tDisp::before { margin-right: 6px; }
 }
 
 body.pilot-commercial .brand-kicker { text-transform: none; }
+
+/* Overlays belong to the lesson frame; they never move the dashboard. */
+#main-stage { isolation: isolate; }
+#pilot-next-class {
+  position: absolute; left: 50%; top: 50%; z-index: 16;
+  width: min(340px, 80%); box-sizing: border-box; padding: 30px 22px;
+  border: 1px solid #ffffffc9; border-radius: 24px;
+  background: linear-gradient(145deg, #ffffffad, #dcecff80);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: 0 18px 60px #294e7526, inset 0 1px 0 #ffffffd9;
+  color: #264564; text-align: center; pointer-events: none;
+  opacity: 0; visibility: hidden; transform: translate(-50%, -44%) scale(.96);
+  transition: opacity .8s ease, transform .8s ease, visibility .8s;
+}
+#pilot-next-class.is-visible {
+  opacity: 1; visibility: visible; transform: translate(-50%, -50%) scale(1);
+  animation: pilot-glass-breathe 7s ease-in-out .8s infinite;
+}
+.pilot-next-kicker { display: block; font-size: 11px; letter-spacing: .08em; color: #526e89; margin-bottom: 18px; }
+.pilot-next-label { font-size: 23px; font-weight: 650; }
+.pilot-next-time { display: flex; align-items: baseline; justify-content: center; gap: 8px; margin-top: 10px; white-space: nowrap; }
+.pilot-next-time strong { font-size: clamp(28px, 3vw, 44px); font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.pilot-next-time span { font-size: 13px; color: #526e89; }
+#pilot-stage-effects { position: absolute; inset: 0; z-index: 15; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.pilot-bouncy-ball {
+  position: absolute; top: -60px; width: var(--ball-size); height: var(--ball-size);
+  border-radius: 50%; background: radial-gradient(circle at 30% 25%, #ffffffb0, transparent 60%), var(--ball-color);
+  border: 1px solid #ffffff80; opacity: 0;
+  animation: pilot-ball-drop 3.8s linear both;
+}
+@keyframes pilot-ball-drop {
+  0% { top: -60px; transform: translateX(0) scale(1); opacity: 0; }
+  12% { opacity: .46; }
+  44% { top: calc(100% - var(--ball-size)); transform: translateX(var(--drift)) scale(1.12, .85); animation-timing-function: ease-out; }
+  65% { top: 38%; transform: translateX(var(--drift)) scale(.95, 1.05); animation-timing-function: ease-in; opacity: .4; }
+  83% { top: calc(100% - var(--ball-size)); transform: translateX(var(--drift)) scale(1.08, .9); animation-timing-function: ease-out; }
+  94% { top: 72%; opacity: .2; }
+  100% { top: 85%; transform: translateX(var(--drift)) scale(1); opacity: 0; }
+}
+@keyframes pilot-glass-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .78; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not([data-mode="flash"]) #pilot-next-class,
+  body:not([data-mode="flash"]) #pilot-next-class.is-visible { animation: none; transition: none; }
+  body:not([data-mode="flash"]) .pilot-bouncy-ball { display: none; }
+  /* Flash explicitly previews the new effects despite the global motion reset. */
+  body[data-mode="flash"] .pilot-bouncy-ball { animation-duration: 3.8s !important; }
+  body[data-mode="flash"] #pilot-next-class.is-visible {
+    animation-duration: 7s !important; animation-iteration-count: infinite !important;
+  }
+}
+
+/* A miniature blue seaside world fills the third frame during breaks. */
+#pilot-blue-world {
+  position: absolute; inset: 0; z-index: 12; overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, #2379c8 0%, #57b4e9 66%, #b5e5f5 100%);
+  opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility .8s;
+}
+.pilot-break #pilot-blue-world { opacity: 1; visibility: visible; }
+#pilot-blue-world * { position: absolute; animation-play-state: paused !important; }
+.pilot-break #pilot-blue-world * { animation-play-state: running !important; }
+#pilot-blue-world .world-sun { right: 12%; top: 5%; font-size: clamp(46px, 7vw, 88px); animation: world-sunrise 22s ease-in-out infinite; filter: drop-shadow(0 0 22px #fff4aabb); }
+.world-cloud { font-size: clamp(45px, 8vw, 105px); opacity: .82; left: -15%; animation: world-drift 42s linear infinite; }
+.cloud-one { top: -6%; animation-delay: -12s; }
+.cloud-two { top: 17%; animation-duration: 57s; animation-delay: -36s; font-size: 65px; opacity: .6; }
+.cloud-three { top: 2%; animation-duration: 68s; animation-delay: -50s; }
+.world-bird { top: 25%; left: -10%; font-size: 32px; animation: world-drift 31s linear -15s infinite; }
+.world-sea { inset: 70% -10% -15%; border-radius: 45% 50% 0 0; background: repeating-linear-gradient(175deg, #ffffff12 0 2px, transparent 3px 19px), linear-gradient(#328eceb3, #125caa); animation: world-tide 8s ease-in-out infinite alternate; }
+.world-boat { bottom: 13%; left: 4%; animation: world-sail 33s ease-in-out infinite alternate; }
+.world-boat span { position: relative !important; display: block; font-size: clamp(40px, 6vw, 76px); animation: world-rock 3.5s ease-in-out infinite alternate; }
+.boat-two { bottom: 6%; animation-duration: 47s; animation-delay: -25s; }
+.boat-two span { font-size: 52px; }
+.world-island { bottom: -16px; left: 1%; width: 29%; height: 45px; border-radius: 50%; background: #e4f8ff; box-shadow: 0 -4px 18px #eaffff66; }
+.world-penguin { bottom: 10px; left: 3%; animation: world-walk 17s ease-in-out infinite alternate; }
+.world-penguin span { position: relative !important; display: block; font-size: 37px; transform-origin: bottom; animation: world-waddle .65s ease-in-out infinite alternate; }
+.penguin-two { animation-delay: -9s; animation-duration: 21s; bottom: 12px; }
+.penguin-two span { font-size: 28px; animation-delay: -.3s; }
+.penguin-three { animation-delay: -5s; animation-duration: 26s; bottom: 7px; }
+.penguin-three span { font-size: 23px; }
+#main-stage #pilot-next-class { width: min(440px, 86%); padding: 24px 22px; background: transparent; color: white; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+#pilot-next-class .pilot-next-kicker { color: #e0f4ff; margin-bottom: 12px; }
+#pilot-next-class .pilot-next-time { align-items: center; gap: clamp(8px, 2vw, 20px); }
+.pilot-next-time > div { display: flex; flex-direction: column; min-width: 58px; }
+#pilot-next-class .pilot-next-time strong { font-size: clamp(32px, 4.6vw, 60px); color: #fff; line-height: 1.1; letter-spacing: -.03em; }
+#pilot-next-class .pilot-next-time span { color: #d9efff; font-size: 11px; letter-spacing: .08em; margin-top: 8px; }
+.pilot-next-time > b { font-size: 28px; font-weight: 400; opacity: .55; margin-top: -20px; }
+@keyframes world-drift { from { left: -15%; } to { left: 110%; } }
+@keyframes world-sunrise { 0%,100% { opacity: .2; transform: translateY(30px) scale(.82); } 40%,65% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes world-tide { to { transform: translate(-2%, 6px) rotate(-2deg); } }
+@keyframes world-sail { to { left: 84%; } }
+@keyframes world-rock { from { transform: rotate(-5deg) translateY(-3px); } to { transform: rotate(5deg) translateY(3px); } }
+@keyframes world-walk { to { left: 23%; } }
+@keyframes world-waddle { from { transform: rotate(-9deg); } to { transform: rotate(9deg) translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) {
+  body:not([data-mode="flash"]) #pilot-blue-world * { animation: none !important; }
+  body[data-mode="flash"] #pilot-blue-world * { animation-iteration-count: infinite !important; }
+  body[data-mode="flash"] .world-sun { animation-duration: 22s !important; }
+  body[data-mode="flash"] .world-cloud { animation-duration: 42s !important; }
+  body[data-mode="flash"] .cloud-two { animation-duration: 57s !important; }
+  body[data-mode="flash"] .cloud-three { animation-duration: 68s !important; }
+  body[data-mode="flash"] .world-bird { animation-duration: 31s !important; }
+  body[data-mode="flash"] .world-sea { animation-duration: 8s !important; }
+  body[data-mode="flash"] .world-boat { animation-duration: 33s !important; }
+  body[data-mode="flash"] .boat-two { animation-duration: 47s !important; }
+  body[data-mode="flash"] .world-boat span { animation-duration: 3.5s !important; }
+  body[data-mode="flash"] .world-penguin { animation-duration: 17s !important; }
+  body[data-mode="flash"] .penguin-two { animation-duration: 21s !important; }
+  body[data-mode="flash"] .penguin-three { animation-duration: 26s !important; }
+  body[data-mode="flash"] .world-penguin span { animation-duration: .65s !important; }
+}

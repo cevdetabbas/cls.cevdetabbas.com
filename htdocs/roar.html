@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ROAR • A little moment for you</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦁%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="roar.css">
+  <script src="roar.js" defer></script>
+  <link rel="stylesheet" href="roar-gallery.css">
+  <script src="roar-gallery.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span>🦁</span> ROAR <small>THE FEELINGS CLUB</small></a>
+    <div class="top-actions"><span class="live-month" id="live-month"></span><a class="back" href="index.html">← Back to class</a></div>
+  </header>
+  <main>
+    <section id="roar-gallery" class="gallery-layout" aria-label="Monthly ROAR examples">
+      <aside class="month-rail"><div class="eyebrow">OUR ROAR JOURNEY</div><h1>A year of <br><em>little growth.</em></h1><p>August 2026 — May 2027</p><nav id="gallery-months" aria-label="School-year months"></nav><div class="rail-note">🌱 One month. One small step.<br>New boards open on the first day of each month.</div></aside>
+      <div class="gallery-content"><div class="gallery-heading"><div><div class="eyebrow" id="gallery-date"></div><h2 id="gallery-title"></h2></div></div><p class="gallery-summary" id="gallery-summary"></p>
+        <article class="roar-poster" aria-label="Sample ROAR reflection board"><div class="poster-heading"><span class="poster-spark">✦</span><div><div class="eyebrow">RESPECT · OPEN-MINDEDNESS · ACCOUNTABILITY · RESILIENCE</div><h2>Our <span>ROAR</span> Reflections</h2><p id="poster-subtitle"></p></div><span class="poster-spark">♡</span></div><div class="value-strip" id="value-strip"></div><div class="reflection-wall" id="reflection-wall"></div><div class="poster-footer"><span>Mr. Oz • Technology Applications</span><span>Sample voices • Fictional initials</span></div></article>
+        <div class="lesson-pair"><section class="lesson-note"><div class="eyebrow">✎ DO NOW</div><h3 id="gallery-question"></h3><p>Choose one ROAR value. Write, draw, or tell how you could use it. Then turn and talk: share your idea and listen to a partner.</p></section><section class="lesson-note exit-note"><div class="eyebrow">♡ EWB EXIT TICKET</div><h3>How did you feel while working to complete the ROAR activity?</h3><p id="gallery-exit"></p></section></div>
+        <div class="gallery-actions"><button class="primary" id="use-activity">Try it with our class →</button><button class="secondary" id="print-sample">Print sample board</button></div><p class="sample-explanation">These completed examples model possible responses; they are not records of student participation. Use “Try it with our class” to make a card with your class’s own reflection.</p>
+      </div>
+    </section>
+    <div id="interactive-roar" hidden><button class="text-button" id="return-gallery">← Monthly sample boards</button>
+    <section class="intro">
+      <div><div class="eyebrow">A SMALL PAUSE. A BIG DIFFERENCE.</div><h1>A little moment<br>for <em>you.</em></h1><p>Every feeling belongs here. Let’s look back, listen<br class="desktop"> to ourselves, and take one kind step forward.</p></div>
+      <div class="garden" aria-hidden="true"><span class="orbit o1">✦</span><span class="orbit o2">♡</span><span class="orbit o3">✧</span><div class="halo"></div><span class="lion">🦁</span><span class="leaf left">🌿</span><span class="leaf right">🌿</span><span class="garden-note">small steps, brave hearts</span></div>
+    </section>
+    <section class="workshop" aria-labelledby="activity-title">
+      <aside class="theme-panel">
+        <div class="eyebrow">YOUR MONTHLY MOMENT</div>
+        <label class="month-picker" for="month">Explore a month <select id="month"></select></label>
+        <div class="theme-art" id="theme-art" aria-hidden="true"></div>
+        <div class="theme-number" id="theme-number"></div><h2 id="activity-title"></h2><p id="theme-description"></p>
+        <div class="theme-tags"><span>3–5 minutes</span><span>Do Now / Exit Ticket</span></div>
+        <div class="teacher-note"><strong>A moment, not a test.</strong><p>Think about the ROAR activity your class completed. You can speak, point, draw on paper, or write. Passing is always okay.</p></div>
+      </aside>
+      <div class="activity-panel">
+        <nav class="steps" aria-label="Activity progress"><button class="step active" data-step="0" aria-current="step"><b>1</b> Notice</button><button class="step" data-step="1"><b>2</b> Reflect</button><button class="step" data-step="2"><b>3</b> Carry it forward</button></nav>
+        <section class="screen" id="screen-0" aria-labelledby="notice-title">
+          <div class="mini-label">FIRST, CHECK IN</div><h3 id="notice-title">How did you feel?</h3><p class="question">Think back to our last ROAR activity. How did you feel while working on it?</p>
+          <div class="moods" role="group" aria-label="Choose a feeling"></div>
+          <p class="soft-note">There is no right feeling. Mixed feelings count, too.</p>
+          <div class="step-bottom"><span>Take your time. We’re listening.</span><button class="primary" data-next="1">Let’s reflect <span>→</span></button></div>
+        </section>
+        <section class="screen" id="screen-1" hidden aria-labelledby="reflect-title">
+          <div class="mini-label">MAKE SPACE FOR YOUR STORY</div><h3 id="reflect-title"></h3><p class="question" id="reflection-prompt"></p>
+          <div class="say-it"><span>TRY THIS SENTENCE</span><p id="sentence-starter"></p></div>
+          <label class="field-label" for="reflection">Our reflection <small>Optional • write a class summary without student names</small></label><textarea id="reflection" maxlength="700" placeholder="A feeling, a moment, a small discovery…"></textarea>
+          <div class="step-bottom"><button class="text-button" data-next="0">← Notice</button><button class="primary" data-next="2">One small step <span>→</span></button></div>
+        </section>
+        <section class="screen" id="screen-2" hidden aria-labelledby="forward-title">
+          <div class="mini-label">LET SOMETHING GOOD GROW</div><h3 id="forward-title">What will you carry forward?</h3><p class="question" id="action-prompt"></p>
+          <div class="intentions" role="group" aria-label="Choose a next step"></div>
+          <label class="field-label" for="next-step">Or write your own small step</label><input id="next-step" maxlength="200" placeholder="Next time, I can…">
+          <div class="step-bottom"><button class="text-button" data-next="1">← Reflect</button><button class="primary" id="finish">Make our reflection card <span>✦</span></button></div>
+        </section>
+      </div>
+    </section>
+    <section class="evidence" id="evidence" hidden aria-labelledby="evidence-title">
+      <div class="evidence-toolbar"><div><div class="eyebrow">A LITTLE PROOF OF GROWTH</div><h2 id="evidence-title">Your reflection keepsake</h2></div><button class="text-button" id="edit">← Back to activity</button></div>
+      <div class="identity-fields"><label>Teacher<input id="teacher" value="Mr. Oz" maxlength="80"></label><label>Class / group<input id="class-name" placeholder="e.g. 4A" maxlength="60"></label><label>Activity we reflected on<input id="activity-name" placeholder="Name of your class’s ROAR activity" maxlength="140"></label></div>
+      <article class="keepsake" id="keepsake">
+        <div class="card-top"><span>🦁 ROAR <small>INTEGRATED WELLBEING • CLASS REFLECTION</small></span><span id="card-date"></span></div>
+        <div class="card-body"><div class="card-icon" id="card-icon" aria-hidden="true"></div><div><div class="eyebrow" id="card-month"></div><h2 id="card-title"></h2><p class="card-identity" id="card-identity"></p><p id="card-activity"></p></div></div>
+        <div class="card-sections"><section><span>01 / HOW WE FELT</span><p id="card-feeling"></p></section><section><span>02 / WHAT WE NOTICED</span><p id="card-reflection"></p></section><section><span>03 / OUR SMALL NEXT STEP</span><p id="card-next"></p></section></div>
+        <div class="card-footer">Every feeling belongs. Every small step matters.<span>♡</span></div>
+      </article>
+      <div class="save-actions"><button class="primary" id="print">Print / Save PDF ↗</button><button class="secondary" id="capture">Screenshot view</button><button class="secondary" id="reset">New class</button></div>
+      <p class="artifact-help">Add your class and activity, then take a screenshot or save a PDF. Upload it to your staff shared folder with a name such as <strong id="filename"></strong>. Responses stay on this page and clear when you leave or start a new class.</p>
+      <p id="card-status" role="status" aria-live="polite"></p>
+    </section>
+    </div>
+    <footer class="page-footer"><span>ROAR / A space to pause & grow</span><span>Monthly reflection ideas • Use alongside your school’s ROAR lesson</span><span>Made for brave little hearts ♡</span></footer>
+  </main>
+  <button id="exit-capture" hidden>← Exit screenshot view</button>
+</body>
+</html>

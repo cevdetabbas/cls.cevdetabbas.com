@@ -1,0 +1,77 @@
+.gallery-layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:36px;padding:35px 0}.month-rail{border-right:1px solid var(--line);padding-right:25px}.month-rail h1{font-size:35px;letter-spacing:-1px;line-height:1.15;margin:17px 0}.month-rail>p{font-size:11px;color:var(--muted);margin-bottom:25px}.month-rail nav{display:grid;gap:7px}.month-item{display:flex;align-items:center;gap:12px;padding:13px 12px;border:1px solid transparent;border-radius:12px;background:transparent;text-align:left;color:var(--ink);width:100%}.month-item .month-icon{font-size:22px}.month-item b{font-size:13px;display:block}.month-item small{font-size:9px;display:block;margin-top:4px;color:#737d71}.month-item[aria-current=true]{background:#e9eedf;border-color:#cbd6bc}.month-item:disabled{cursor:default;color:#92998d;background:#f2f1eb}.month-item:disabled .month-icon{filter:grayscale(1);opacity:.55}.month-item:not(:disabled):hover{background:#e9eedf}.rail-note{font-size:11px;line-height:1.8;color:#75816b;border-top:1px solid var(--line);padding-top:18px;margin-top:25px}.gallery-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}.gallery-heading h2{font:36px Georgia,serif;margin:9px 0}.sample-badge{font-size:8px;letter-spacing:1.2px;border:1px solid #d7c397;color:#806030;border-radius:20px;padding:8px 10px;white-space:nowrap}.gallery-summary{font-size:13px;line-height:1.7;color:var(--muted);margin:8px 0 22px}.roar-poster{border:1px solid #d5d9c7;border-radius:18px;padding:25px;background:radial-gradient(#dedcca 0.7px,transparent .7px) 0 0/14px 14px,#fffdf3;box-shadow:0 10px 32px #4750360a}.poster-heading{display:flex;align-items:center;gap:14px;justify-content:space-between;text-align:center}.poster-heading .eyebrow{font-size:7px;letter-spacing:1.3px}.poster-heading h2{font:30px Georgia,serif;margin:13px 0 8px;color:#414d74}.poster-heading h2 span{color:#ac5655}.poster-heading p{font-size:11px;color:#718067;margin:0 0 20px}.poster-spark{font-size:27px;color:#ba9351}.value-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 22px}.value-tile{padding:13px 9px;border-radius:10px;background:#eaf0e3;text-align:center}.value-tile:nth-child(2){background:#ede8f4}.value-tile:nth-child(3){background:#faecd5}.value-tile:nth-child(4){background:#e2edf0}.value-tile strong{display:block;font-size:23px;font-family:Georgia,serif}.value-tile b{display:block;font-size:9px;margin:7px 0}.value-tile p{font:12px/1.6 'Segoe Print','Comic Sans MS',cursive;margin:0}.reflection-wall{display:grid;grid-template-columns:repeat(3,1fr);gap:19px 14px;padding:5px 5px 18px}.reflection-slip{position:relative;background:#fff0ba;padding:23px 14px 15px;box-shadow:2px 5px 9px #48442312;transform:rotate(-2deg);min-height:140px}.reflection-slip:before{content:'';position:absolute;top:-7px;left:calc(50% - 20px);height:17px;width:40px;background:#d8d2b3b0;transform:rotate(-5deg)}.reflection-slip:nth-child(2n){background:#e9e0f6;transform:rotate(2deg)}.reflection-slip:nth-child(3n){background:#dcece3;transform:rotate(-1deg)}.reflection-slip:nth-child(4n){background:#f8dfe0}.reflection-slip p{font:14px/1.6 'Segoe Print','Comic Sans MS',cursive;color:#5a5271;margin:0 0 10px}.reflection-slip span{font-size:8px;text-transform:uppercase;letter-spacing:1px;color:#6d735f}.poster-footer{display:flex;justify-content:space-between;gap:15px;border-top:1px dashed #cacdbb;padding-top:14px;font-size:8px;color:#747b67}.lesson-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}.lesson-note{background:#edf0e4;border-radius:14px;padding:20px}.lesson-note h3{font-size:21px;line-height:1.3}.lesson-note p{font-size:11px;line-height:1.8;color:var(--muted)}.exit-note{background:#f3eadb}.gallery-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.sample-explanation{font-size:10px;line-height:1.8;color:var(--muted);max-width:680px}#return-gallery{margin-top:18px}.capture-mode #return-gallery{display:none}@media(min-width:1000px){.month-rail{position:sticky;top:22px;align-self:start}}@media(max-width:900px){.gallery-layout{grid-template-columns:185px minmax(0,1fr);gap:20px}.month-rail{padding-right:14px}.gallery-heading{align-items:flex-start;flex-direction:column;gap:5px}.reflection-wall{grid-template-columns:1fr 1fr}.value-strip{grid-template-columns:1fr 1fr}.poster-heading h2{font-size:27px}.roar-poster{padding:20px}.poster-spark{display:none}}@media(max-width:650px){.gallery-layout{grid-template-columns:1fr;padding-top:25px}.month-rail{border-right:0;padding:0}.month-rail h1{font-size:30px;margin:12px 0}.month-rail h1 br{display:none}.month-rail nav{display:flex;overflow-x:auto;padding-bottom:10px}.month-item{min-width:134px;padding:11px}.month-rail>p{margin-bottom:16px}.rail-note{display:none}.gallery-heading h2{font-size:31px}.reflection-wall{gap:18px 12px}.reflection-slip{padding:18px 12px 12px}.reflection-slip p{font-size:13px}.lesson-pair{grid-template-columns:1fr}.poster-footer{line-height:1.7}.sample-badge{font-size:8px}}@media print{body.gallery-print .topbar,body.gallery-print .month-rail,body.gallery-print .gallery-heading,body.gallery-print .gallery-summary,body.gallery-print .lesson-pair,body.gallery-print .gallery-actions,body.gallery-print .sample-explanation,body.gallery-print .page-footer,body.gallery-print #interactive-roar{display:none!important}body.gallery-print .gallery-layout{display:block!important;padding:0}body.gallery-print main{max-width:none}body.gallery-print .roar-poster{box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact;padding:18px}body.gallery-print .reflection-wall{grid-template-columns:repeat(3,1fr);gap:12px}body.gallery-print .reflection-slip{min-height:90px;padding:15px}body.gallery-print .value-strip{grid-template-columns:repeat(4,1fr)}body.gallery-print .poster-heading h2{font-size:25px}body.gallery-print .reflection-slip p{font-size:12px}#return-gallery{display:none}}
+
+/* The monthly board is a working surface: use the full screen, not a long page. */
+@media screen and (min-width: 760px) and (min-height: 520px) {
+  body:has(#roar-gallery:not([hidden])) { height: 100dvh; overflow: hidden; }
+  body:has(#roar-gallery:not([hidden])) .topbar { max-width: none; height: 58px; padding: 10px 24px; }
+  body:has(#roar-gallery:not([hidden])) main { max-width: none; padding: 0 20px; height: calc(100dvh - 58px); }
+  body:has(#roar-gallery:not([hidden])) .page-footer { display: none; }
+  .gallery-layout { height: 100%; padding: 14px 0; gap: 22px; grid-template-columns: 190px minmax(0,1fr); }
+  .month-rail { position: static; align-self: stretch; min-height: 0; padding-right: 18px; display: flex; flex-direction: column; }
+  .month-rail .eyebrow { font-size: 9px; letter-spacing: 1.5px; }
+  .month-rail h1 { font-size: 24px; margin: 8px 0; line-height: 1.05; }
+  .month-rail h1 br { display: none; }
+  .month-rail > p { margin: 2px 0 12px; font-size: 10px; }
+  .month-rail nav { flex: 1; min-height: 0; grid-template-rows: repeat(10,minmax(0,1fr)); gap: 4px; }
+  .month-item { padding: 5px 9px; gap: 9px; border-radius: 9px; min-height: 0; }
+  .month-item .month-icon { font-size: 19px; }
+  .month-item b { font-size: 12px; }
+  .month-item small { margin-top: 2px; font-size: 9px; }
+  .rail-note { margin-top: 10px; padding-top: 8px; font-size: 9px; line-height: 1.5; }
+  .gallery-content { min-height: 0; display: grid; grid-template-rows: auto minmax(0,1fr) auto auto; gap: 10px; }
+  .gallery-heading { flex-direction: row; align-items: center; }
+  .gallery-heading h2 { font-size: 28px; margin: 4px 0 0; }
+  .gallery-heading .eyebrow { font-size: 9px; }
+  .gallery-summary, .sample-explanation { display: none; }
+  .roar-poster { min-height: 0; display: grid; grid-template-rows: auto auto minmax(0,1fr) auto; gap: 12px; padding: 16px 20px; border-radius: 17px; }
+  .poster-heading { justify-content: center; gap: 30px; }
+  .poster-heading .eyebrow, .poster-heading p { display: none; }
+  .poster-heading h2 { font-size: 25px; margin: 0; }
+  .poster-spark { display: block; font-size: 22px; }
+  .value-strip { grid-template-columns: repeat(4,minmax(0,1fr)); margin: 0; gap: 8px; }
+  .value-tile { display: grid; grid-template-columns: 24px 1fr; align-items: center; padding: 8px 10px; text-align: left; column-gap: 6px; }
+  .value-tile strong { font-size: 24px; grid-row: 1 / 3; }
+  .value-tile b { font-size: 10px; margin: 0 0 3px; }
+  .value-tile p { font: 10px/1.35 Arial,sans-serif; }
+  .reflection-wall { min-height: 0; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr)); gap: 16px 20px; padding: 4px 5px; }
+  .reflection-slip { min-height: 0; padding: 15px 16px 10px; display: flex; flex-direction: column; justify-content: center; }
+  .reflection-slip p { font-size: clamp(13px,1.15vw,19px); line-height: 1.5; margin: 0 0 7px; }
+  .reflection-slip span { font-size: 8px; }
+  .poster-footer { padding-top: 8px; font-size: 8px; }
+  .lesson-pair { margin: 0; gap: 10px; }
+  .lesson-note { padding: 10px 14px; border-radius: 11px; }
+  .lesson-note .eyebrow { font-size: 8px; }
+  .lesson-note h3 { font: 14px/1.4 Georgia,serif; margin: 5px 0 0; }
+  .lesson-note p { display: none; }
+  .gallery-actions { margin: 0; justify-content: flex-end; gap: 9px; }
+  .gallery-actions button { padding: 9px 15px; font-size: 11px; }
+}
+@media screen and (min-width:760px) and (max-height:720px) and (min-height:520px) {
+  .gallery-layout { gap: 16px; grid-template-columns: 175px minmax(0,1fr); padding: 10px 0; }
+  .month-rail h1 { font-size: 21px; }
+  .rail-note { display: none; }
+  .gallery-heading h2 { font-size: 24px; }
+  .roar-poster { padding: 12px 15px; gap: 10px; }
+  .reflection-slip { padding: 12px 12px 8px; }
+  .reflection-slip p { font-size: 13px; line-height: 1.35; }
+  .poster-heading h2 { font-size: 21px; }
+  .value-tile p { font-size: 9px; }
+}
+@media screen and (min-width:760px) and (max-height:620px) and (min-height:520px) {
+ .topbar .brand small { display:none; }
+ .gallery-layout { grid-template-columns:160px minmax(0,1fr); }
+ .month-rail h1 { font-size:18px; margin:5px 0; }
+ .month-rail > p { margin-bottom:6px; }
+ .month-item { padding:3px 7px; }
+ .month-item b { font-size:11px; }
+ .month-item small { font-size:8px; }
+ .gallery-content { gap:7px; }
+ .gallery-heading h2 { font-size:22px; }
+ .roar-poster { gap:8px; padding:10px 13px; }
+ .poster-heading { display:none; }
+ .roar-poster { grid-template-rows:auto minmax(0,1fr) auto; }
+ .reflection-slip p { font-size:12px; }
+ .reflection-wall { gap:12px; }
+ .lesson-note { padding:7px 10px; }
+ .lesson-note h3 { font-size:12px; margin-top:3px; }
+}

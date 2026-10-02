@@ -8,7 +8,8 @@
   <meta name="theme-color" content="#07111f" />
   <meta name="robots" content="noindex,nofollow" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="pilot.css?v=20260916-brand12" />
+  <link rel="stylesheet" href="pilot.css?v=20260925-places1" />
+  <link rel="stylesheet" href="voyage.css?v=20260925-places1" />
   <script src="class-transitions.js?v=20260915-context2"></script>
   <style>
     :root {
@@ -249,6 +250,18 @@
     .tool-btn.active { background: var(--blue); border-color: var(--blue); color: white; }
     .tool-label { color: var(--muted); font-size: 12px; font-weight: 800; text-transform: uppercase; }
 
+    #academic-calendar-overlay {
+      position: absolute; inset: 18px 28px; z-index: 45;
+      background: #fff; border-radius: 28px;
+      box-shadow: 0 28px 80px rgba(0,0,0,.18);
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    #academic-calendar-overlay.open { display: flex; }
+    .academic-calendar-image { flex: 1; min-height: 0; width: 100%; object-fit: contain; padding: 12px; box-sizing: border-box; }
+    .mode-switch { flex-wrap: wrap; }
+    .schedule-event.conference-period, .mini-schedule-event.conference-period {
+      background: #f3e8ff; border-left-color: #9333ea; color: #6b21a8;
+    }
     #schedule-overlay {
       position: absolute; inset: 18px 28px; z-index: 40;
       background: rgba(255, 255, 255, 0.76);
@@ -569,7 +582,7 @@
     .mini-schedule-event.planning-period {
       background: rgba(52,199,89,.16); border-left-color: #34c759; color: #1d6f36;
     }
-    .mini-schedule-event.art-period {
+    .mini-schedule-event.ss-period {
       background: rgba(124,58,237,.15); border-left-color: #7c3aed; color: #5b21b6;
     }
     .mini-schedule-event.lunch-period {
@@ -671,7 +684,7 @@
     .schedule-event.planning-period {
       background: rgba(52,199,89,.14); border-left-color: #34c759; color: #1d6f36;
     }
-    .schedule-event.art-period {
+    .schedule-event.ss-period {
       background: rgba(124,58,237,.14); border-left-color: #7c3aed; color: #5b21b6;
     }
     .schedule-event.lunch-period {
@@ -813,6 +826,13 @@
       </div>
     </section>
 
+    <section id="academic-calendar-overlay" role="dialog" aria-modal="true" aria-label="Academic Calendar 2026–2027" aria-hidden="true">
+      <div class="schedule-head">
+        <span class="schedule-title">Academic Calendar 2026–2027</span>
+        <button class="schedule-close" onclick="toggleAcademicCalendar(false)" aria-label="Close academic calendar">×</button>
+      </div>
+      <img class="academic-calendar-image" src="images/academic-calendar-2026-2027.png" alt="Harmony Public Schools 2026–2027 district academic calendar for South Texas — San Antonio campuses">
+    </section>
     <section id="history-overlay" aria-hidden="true">
       <div class="history-preview">
         <div class="history-preview-head">
@@ -859,9 +879,11 @@
         <button class="sw-btn" onclick="location.href='index.html'">Real</button>
         <button class="sw-btn" onclick="location.href='simulation.html'">Sim</button>
         <button class="sw-btn" onclick="location.href='flash.html'">Flash</button>
+        <button class="sw-btn" onclick="location.href='roar.html'" style="color:#91602d;background:#fff2d8;border-color:#e5bc78">🦁 ROAR</button>
         <button class="sw-btn" id="schedule-button" onclick="toggleSchedule()">Schedule</button>
         <button class="sw-btn" id="bell-schedule-button" onclick="document.getElementById('bell-schedule-dialog').showModal()" aria-haspopup="dialog">Bell Schedule</button>
         <button class="sw-btn" id="history-button" onclick="toggleHistory()">History</button>
+        <button class="sw-btn" id="academic-calendar-button" onclick="toggleAcademicCalendar()" aria-haspopup="dialog">Academic Calendar</button>
       </div>
 
       <button class="bell-bubble" type="button" onclick="playChime()" aria-label="Play bell">🔔</button>
@@ -1053,11 +1075,11 @@
 
     const classMap = {
       1: {
-        1: '2A/B Art',
+        1: 'FREE PERIOD',
         2: '3A Tech',
-        3: '1B Tech',
+        3: '4A SS',
         4: 'Lunch & Recess',
-        5: 'PLANNING',
+        5: '1B Tech',
         6: '5A Tech',
         7: 'PLANNING',
         8: 'KB Tech',
@@ -1066,7 +1088,7 @@
       2: {
         1: 'PLANNING',
         2: '1A Tech',
-        3: '1A/B Art',
+        3: '4A SS',
         4: 'Lunch & Recess',
         5: '3B Tech',
         6: '5A Tech',
@@ -1077,7 +1099,7 @@
       3: {
         1: 'PLANNING',
         2: '1A Tech',
-        3: 'KA/B Art',
+        3: 'FREE PERIOD',
         4: 'Lunch & Recess',
         5: '3B Tech',
         6: 'PLANNING',
@@ -1088,7 +1110,7 @@
       4: {
         1: 'PLANNING',
         2: '3A Tech',
-        3: '1A/B Art',
+        3: 'FREE PERIOD',
         4: 'Lunch & Recess',
         5: 'PLANNING',
         6: '2B Tech',
@@ -1143,7 +1165,6 @@
         { label: 'Student Holiday / District PD', start: '2026-08-03', end: '2026-08-07' },
         { label: 'Labor Day', start: '2026-09-07', end: '2026-09-07' },
         { label: 'Student Holiday / Campus PD', start: '2026-09-18', end: '2026-09-18' },
-        { label: 'Parent/Teacher Conference', start: '2026-10-02', end: '2026-10-02' },
         { label: 'Student Holiday', start: '2026-10-09', end: '2026-10-12' },
         { label: 'Veterans Day', start: '2026-11-11', end: '2026-11-11' },
         { label: 'Thanksgiving Break', start: '2026-11-23', end: '2026-11-27' },
@@ -1158,7 +1179,11 @@
       ]
     };
 
-    const allActiveScheduleItems = scheduleMonThu.concat(scheduleFriday);
+    // A timed meeting after classes, not an all-day school closure.
+    const datedScheduleEvents = {
+      '2026-10-02': [{ name: 'Parent/Teacher Conference', type: 'conference', start: '14:00', end: '16:00' }]
+    };
+    const allActiveScheduleItems = scheduleMonThu.concat(scheduleFriday, Object.values(datedScheduleEvents).flat());
     const scheduleStartSeconds = Math.min(...allActiveScheduleItems.map(item => timeToSeconds(item.start)));
     const scheduleEndSeconds = Math.max(...allActiveScheduleItems.map(item => timeToSeconds(item.end)));
     const secondsPerDay = 24 * 3600;
@@ -1227,7 +1252,7 @@
     function isTeachingSession(day, scheduleItem) {
       const assignment = getAssignmentCode(day, scheduleItem);
       if (!assignment) return scheduleItem?.type === 'class';
-      return !/^(PLANNING|Lunch & Recess)$/i.test(assignment);
+      return !/^(PLANNING|FREE PERIOD|Lunch & Recess)$/i.test(assignment);
     }
 
     function getClassLabel(day, scheduleItem) {
@@ -1243,12 +1268,13 @@
     }
 
     function getScheduleItemKind(day, scheduleItem) {
+      if (scheduleItem?.type === 'conference') return 'conference';
       if (scheduleItem?.type === 'duty') return 'duty';
 
       const label = getClassLabel(day, scheduleItem);
-      if (/^PLANNING$/i.test(label)) return 'planning';
+      if (/^(PLANNING|FREE PERIOD)$/i.test(label)) return 'planning';
       if (/^Lunch & Recess$/i.test(label)) return 'lunch';
-      if (/\bArt\b/i.test(label)) return 'art';
+      if (/\bSS\b/i.test(label)) return 'ss';
       return 'tech';
     }
 
@@ -1442,7 +1468,8 @@
     }
 
     function getLiveDisplayScheduleForDate(date) {
-      return isSchoolDay(date) ? getDisplayScheduleForDayNumber(date.getDay()) : [];
+      const regular = isSchoolDay(date) ? getDisplayScheduleForDayNumber(date.getDay()) : [];
+      return regular.concat(datedScheduleEvents[dateKey(date)] || []);
     }
 
     function getCalendarStatusLabel(date) {
@@ -1559,8 +1586,11 @@
         evening.textContent = 'After school';
         column.appendChild(evening);
 
-        const daySchedule = getDisplayScheduleForDayNumber(dayNumber);
-        daySchedule.filter(item => item.type === 'class' || item.type === 'duty').forEach(item => {
+        const columnDate = new Date();
+        const mondayOffset = (columnDate.getDay() + 6) % 7;
+        columnDate.setDate(columnDate.getDate() - mondayOffset + (dayNumber === 0 ? 6 : dayNumber - 1));
+        const daySchedule = getDisplayScheduleForDayNumber(dayNumber).concat(datedScheduleEvents[dateKey(columnDate)] || []);
+        daySchedule.filter(item => ['class', 'duty', 'conference'].includes(item.type)).forEach(item => {
           const eventLabel = getScheduleEventLabel(dayNumber, item);
           const start = timeToSeconds(item.start);
           const end = timeToSeconds(item.end);
@@ -1655,7 +1685,7 @@
 
       const daySchedule = getLiveDisplayScheduleForDate(date);
       if (!daySchedule.length) return;
-      daySchedule.filter(item => item.type === 'class' || item.type === 'duty').forEach(item => {
+      daySchedule.filter(item => ['class', 'duty', 'conference'].includes(item.type)).forEach(item => {
         const eventLabel = getMiniScheduleEventLabel(day, item);
         const start = timeToSeconds(item.start);
         const end = timeToSeconds(item.end);
@@ -1825,6 +1855,7 @@
     function toggleSchedule(force) {
       scheduleOpen = typeof force === 'boolean' ? force : !scheduleOpen;
       if (scheduleOpen) toggleHistory(false);
+      if (scheduleOpen) toggleAcademicCalendar(false);
       const overlay = document.getElementById('schedule-overlay');
       const button = document.getElementById('schedule-button');
       overlay.classList.toggle('open', scheduleOpen);
@@ -1930,10 +1961,25 @@
       if (button) loadHistoryVersion(target, button);
     }
 
+    function toggleAcademicCalendar(force) {
+      const overlay = document.getElementById('academic-calendar-overlay');
+      const open = typeof force === 'boolean' ? force : !overlay.classList.contains('open');
+      if (open) { toggleSchedule(false); toggleHistory(false); }
+      overlay.classList.toggle('open', open);
+      overlay.setAttribute('aria-hidden', String(!open));
+      document.getElementById('academic-calendar-button').classList.toggle('active', open);
+      if (open) overlay.querySelector('button').focus();
+      else if (overlay.contains(document.activeElement)) document.getElementById('academic-calendar-button').focus();
+    }
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') toggleAcademicCalendar(false);
+    });
+
     function toggleHistory(force) {
       historyOpen = typeof force === 'boolean' ? force : !historyOpen;
       mainStage.scrollTop = 0;
       if (historyOpen) {
+        toggleAcademicCalendar(false);
         toggleSchedule(false);
         buildHistoryList();
         showHistoryOverview();
@@ -2477,12 +2523,19 @@
         }
       }
     }
+    const baseTick = tick;
+    tick = function () {
+      baseTick();
+      window.updatePilotStage?.();
+    };
     buildSchedule();
     buildMiniSchedule(getCurrentTime());
     window.addEventListener('resize', scheduleMiniScheduleFit);
     configureMode();
     setInterval(tick, 1000); tick();
   </script>
-  <script src="pilot.js?v=20260915-context2"></script>
+  <script src="vendor/suncalc-2.0.2.js"></script>
+  <script src="voyage.js?v=20260925-places1"></script>
+  <script src="pilot.js?v=20260925-places1"></script>
 </body>
 </html>
